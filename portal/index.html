@@ -28,7 +28,7 @@ select,input{width:100%;background:#080B10;color:var(--text);border:1px solid #f
 <body>
 <div class="wrap">
 <header><div class="brand">TEaG3 <b>AMEER</b></div><div class="tag">بوابة معلومات التوافق · إصدار تجريبي</div></header>
-<section class="hero"><div class="kicker">PLAYSTATION COMPATIBILITY</div><h1>تحقق من حالة إصدار جهازك</h1><p>أدخل رقم إصدار نظام PS5 لعرض الأدلة العامة وحالة التحقق. هذه بوابة PS5 معلوماتية فقط؛ لا تنفذ استغلالاً ولا تحمل ملفات تنفيذية.</p></section>
+<section class="hero"><div class="kicker">PLAYSTATION COMPATIBILITY</div><h1>تحقق من حالة إصدار جهازك</h1><p>أدخل رقم إصدار نظام PS5 لعرض حالة مدخل المتصفح والمتطلبات المساعدة وأدلة HEN. وجود مدخل متصفح لا يعني أن كسر الحماية مكتمل أو مستقل عن مكونات أخرى.</p></section>
 <section class="controls">
 <div class="field"><label for="firmware">إصدار نظام PlayStation 5</label><input id="firmware" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="مثال: 14.00" value="14.00"></div>
 </section>
@@ -48,7 +48,8 @@ function render(){const version=firmwareSelect.value.trim();const normalized=nor
 const status=item.status||'untested';const cls=status==='upstream-claimed'?'good':(status==='unsupported-by-current-evidence'||status==='private-claim-unverified')?'bad':'';
 const evidence=(item.evidence||[]).map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">المصدر المرجعي ↗</a>').join('');
 const details=item.featureEvidence?'<div class="meta">'+Object.entries(item.featureEvidence).map(([k,v])=>'<span class="pill">'+esc(k)+': '+esc(v)+'</span>').join('')+'</div>':'';
-result.innerHTML='<div class="topline"><div class="firmware">'+esc('PS5')+' · '+esc(normalized)+'</div><span class="status '+cls+'">'+esc(labels[status]||status)+'</span></div><h2>نتيجة مراجعة الأدلة</h2><p><b>مدخل المتصفح:</b> '+esc(item.entry||'غير مثبت')+'</p><p><b>HEN:</b> '+esc(item.hen||'لا يوجد مسار مثبت')+'</p><p><b>حالة اختبار Ameer:</b> '+(item.testedByAmeer?'مختبر':'لم يختبر')+'</p><p>'+esc(item.notes||'لا توجد تفاصيل إضافية.')+'</p>'+details+(item.risk?'<div class="warning"><b>تحذير:</b> '+esc(item.risk)+'</div>':'')+'<div class="links">'+evidence+'</div><div class="warning">لا يوجد زر تفعيل أو تنزيل؛ لا تعتبر الحالة المعلنة من مشروع خارجي دليلاً على دعم Ameer.</div>';}
+const browserPath=item.browserPath?'<div class="warning"><b>مسار المتصفح:</b> '+esc(item.browserPath.entry)+'<br><b>هل يعمل من المتصفح وحده؟</b> '+(item.browserPath.browserOnlyStandalone?'نعم':'لا')+'<br><b>متطلبات إضافية:</b> '+esc(item.browserPath.companionRequirement)+'</div>':'';
+result.innerHTML='<div class="topline"><div class="firmware">'+esc('PS5')+' · '+esc(normalized)+'</div><span class="status '+cls+'">'+esc(labels[status]||status)+'</span></div><h2>نتيجة مراجعة الأدلة</h2><p><b>مدخل المتصفح:</b> '+esc(item.entry||'غير مثبت')+'</p><p><b>HEN:</b> '+esc(item.hen||'لا يوجد مسار مثبت')+'</p><p><b>حالة اختبار Ameer:</b> '+(item.testedByAmeer?'مختبر':'لم يختبر')+'</p><p>'+esc(item.notes||'لا توجد تفاصيل إضافية.')+'</p>'+browserPath+details+(item.risk?'<div class="warning"><b>تحذير:</b> '+esc(item.risk)+'</div>':'')+'<div class="links">'+evidence+'</div><div class="warning">لا يوجد زر تفعيل أو تنزيل؛ لا تعتبر الحالة المعلنة من مشروع خارجي دليلاً على دعم Ameer.</div>';}
 fetch('./data/compatibility.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{registry=data;populate();}).catch(()=>{result.innerHTML='<p>تعذر تحميل سجل التوافق. افتح الصفحة من استضافة تدعم ملفات JSON أو تحقق من المسار portal/data/compatibility.json.</p>';});
 firmwareSelect.addEventListener('input',render);
 </script>
