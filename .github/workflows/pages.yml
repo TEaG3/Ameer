@@ -1,4 +1,4 @@
-name: Validate and deploy Ameer compatibility portal
+name: Validate and deploy Ameer browser portal
 
 on:
   push:
@@ -43,14 +43,17 @@ jobs:
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v
 
-      - name: Check portal entrypoint
+      - name: Check browser portal entrypoint
         run: |
           test -s portal/index.html
           test -s portal/data/compatibility.json
           grep -q "./data/compatibility.json" portal/index.html
           grep -q "normalizeVersion" portal/index.html
 
+      # A pull request can validate/package the static site without requiring
+      # the repository's Pages site to have been enabled yet.
       - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
