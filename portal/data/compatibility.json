@@ -99,11 +99,10 @@
         "testedByAmeer": false,
         "activationAvailable": false,
         "featureEvidence": {
-          "webkitUserland": "upstream-tested-on-retail",
-          "debugSettingsAndKernelAccess": "upstream-reported",
-          "hen": "upstream-reported",
-          "fpkg": "one-custom-test-package-reported; general-game-compatibility-not-established",
-          "testedByAmeer": "false"
+          "مدخل WebKit": "اختُبر على جهاز retail وفق المصدر الأصلي",
+          "Kernel وDebug Settings": "معلن من المصدر الأصلي",
+          "HEN": "معلن من المصدر الأصلي",
+          "FPKG": "اختبار حزمة مخصصة واحدة؛ التوافق العام غير مثبت"
         },
         "risk": "Kraken labels the release early alpha/beta and reports Safe Mode recovery cases that may require system reinstall and cause user-data loss.",
         "evidence": [
@@ -142,11 +141,10 @@
         "testedByAmeer": false,
         "activationAvailable": false,
         "featureEvidence": {
-          "webkitUserland": "upstream-tested-on-retail",
-          "debugSettingsAndKernelAccess": "upstream-reported",
-          "hen": "upstream-reported",
-          "fpkg": "patch-install-reports-exist; launch-compatibility-not-established",
-          "testedByAmeer": "false"
+          "مدخل WebKit": "اختُبر على جهاز retail وفق المصدر الأصلي",
+          "Kernel وDebug Settings": "معلن من المصدر الأصلي",
+          "HEN": "معلن من المصدر الأصلي",
+          "FPKG": "تقارير تثبيت مكوّن؛ تشغيل الألعاب غير مثبت"
         },
         "risk": "Kraken labels the release early alpha/beta and reports Safe Mode recovery cases that may require system reinstall and cause user-data loss.",
         "evidence": [
