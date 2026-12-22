@@ -162,27 +162,6 @@
         ]
       },
       {
-        "firmware": "14.20-14.42",
-        "status": "research-and-private-claims",
-        "entry": "14.20: userland research only; 14.22/14.23/14.40/14.42: private claims without public reproducible release",
-        "hen": null,
-        "testedByAmeer": false,
-        "activationAvailable": false,
-        "notes": "14.20: public reporting describes userland/Remote Lua Loader activity, not a verified kernel-to-HEN chain. 14.22/14.23/14.40/14.42: reports describe private demonstrations or developer claims, but no public reproducible Ameer-ready chain was found. 14.42 is the latest system firmware reported on 2026-12-22.",
-        "exact": [
-          "14.20",
-          "14.22",
-          "14.23",
-          "14.40",
-          "14.42"
-        ],
-        "evidence": [
-          "https://twistedvoxel.com/ps5-firmware-14-20-exploit-discovered-hours-after-rollout/",
-          "https://www.gamesradar.com/games/ps5s-latest-firmware-has-been-jailbroken-its-claimed-in-what-hackers-are-calling-the-finale-for-cracking-the-system/",
-          "https://www.gamesradar.com/hardware/new-ps5-update-drops-days-after-hackers-apparently-jailbroke-the-previous-firmware-amid-dwindling-motivation-to-keep-up-with-sonys-patches/"
-        ]
-      },
-      {
         "firmware": "14.22–14.23",
         "exact": [
           "14.22",
