@@ -50,11 +50,13 @@ jobs:
           grep -q "./data/compatibility.json" portal/index.html
           grep -q "normalizeVersion" portal/index.html
 
-      # A pull request can validate/package the static site without requiring
-      # the repository's Pages site to have been enabled yet.
+      # Enable Pages through the supported setup action when the repository
+      # has not yet had a Pages site configured.
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
