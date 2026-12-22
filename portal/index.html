@@ -90,11 +90,11 @@ const $=id=>document.getElementById(id);
 let registry=null,current=null;
 const labels={'upstream-claimed':'معلن من المصدر الأصلي — غير مختبر في Ameer','alpha-experimental':'تجريبي Alpha/Beta','research-only':'بحث Userland فقط','private-claim-unverified':'ادعاء خاص غير متحقق','untested':'غير مختبر','unsupported-by-current-evidence':'لا يوجد دعم مثبت','outside-ameer-claimed-range':'خارج النطاق الموثق','unknown':'لا توجد بيانات موثوقة'};
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function norm(v){const m=String(v||'').trim().match(/^(\d{1,2})\.(\d{1,2})$/);return m?Number(m[2])<100?Number(m[1])+'.'+String(Number(m[2])).padStart(2,'0'):null:null;}
+function normalizeVersion(v){const m=String(v||'').trim().match(/^(\d{1,2})\.(\d{1,2})$/);return m?Number(m[2])<100?Number(m[1])+'.'+String(Number(m[2])).padStart(2,'0'):null:null;}
 function num(v){const p=v.split('.');return Number(p[0])*10000+Number(p[1]);}
 function record(v){const list=registry?.consoles?.PS5||[];return list.find(x=>(x.exact||[]).includes(v))||list.find(x=>x.range&&num(v)>=num(x.range.min)&&(!x.range.max||num(v)<=num(x.range.max)))||null;}
 function review(){
- const v=norm($('firmware').value);$('features').innerHTML='';$('sources').innerHTML='';$('risk').classList.add('hidden');
+ const v=normalizeVersion($('firmware').value);$('features').innerHTML='';$('sources').innerHTML='';$('risk').classList.add('hidden');
  if(!v){$('state').textContent='صيغة غير صحيحة';$('state').className='status bad';$('compat').textContent='اكتب الإصدار بصيغة مثل 14.00.';current=null;return;}
  current=record(v);
  if(!current){$('state').textContent='لا يوجد سجل';$('state').className='status bad';$('compat').innerHTML='لا توجد أدلة مسجلة للإصدار <b>'+esc(v)+'</b>. لا يمكن استنتاج الدعم من غياب السجل.';return;}
@@ -110,7 +110,7 @@ function updateProgress(){const checks=[...document.querySelectorAll('[data-chec
 $('review').addEventListener('click',review);$('firmware').addEventListener('keydown',e=>{if(e.key==='Enter')review();});
 document.querySelectorAll('[data-check]').forEach(x=>x.addEventListener('change',updateProgress));
 $('reset').addEventListener('click',()=>{document.querySelectorAll('[data-check]').forEach(x=>x.checked=false);updateProgress();$('reportbox').classList.add('hidden');});
-$('report').addEventListener('click',()=>{const checks=[...document.querySelectorAll('[data-check]')];const done=checks.filter(x=>x.checked).length;const version=norm($('firmware').value)||'غير محدد';$('reportbox').textContent='تقرير مراجعة Ameer — PS5 '+version+' — '+done+'/4 بنود مؤكدة. حالة السجل: '+(current?(labels[current.status]||current.status):'غير متاح')+'. هذا التقرير لا يثبت نجاح استغلال أو تفعيل HEN.';$('reportbox').classList.remove('hidden');});
+$('report').addEventListener('click',()=>{const checks=[...document.querySelectorAll('[data-check]')];const done=checks.filter(x=>x.checked).length;const version=normalizeVersion($('firmware').value)||'غير محدد';$('reportbox').textContent='تقرير مراجعة Ameer — PS5 '+version+' — '+done+'/4 بنود مؤكدة. حالة السجل: '+(current?(labels[current.status]||current.status):'غير متاح')+'. هذا التقرير لا يثبت نجاح استغلال أو تفعيل HEN.';$('reportbox').classList.remove('hidden');});
 $('hash').addEventListener('click',async()=>{
  const f=$('file').files[0],expected=$('expected').value.trim().toLowerCase(),out=$('hashresult');
  if(!f){out.textContent='اختر ملفاً أولاً.';return;}
