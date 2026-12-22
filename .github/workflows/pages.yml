@@ -33,7 +33,7 @@ jobs:
           errors = []
           allowed = {"upstream-claimed", "alpha-experimental", "research-only", "private-claim-unverified", "untested", "unsupported-by-current-evidence", "outside-ameer-claimed-range", "unknown"}
           def number(value):
-              if not isinstance(value, str) or not re.fullmatch(r"\\d{1,2}\\.\\d{2}", value):
+              if not isinstance(value, str) or not re.fullmatch(r"\d{1,2}\.\d{2}", value):
                   raise ValueError(f"invalid firmware version: {value!r}")
               major, minor = value.split(".")
               return int(major) * 10000 + int(minor)
@@ -60,7 +60,7 @@ jobs:
                       if not isinstance(url, str) or not url.startswith("https://"): errors.append(f"{label}: evidence must use HTTPS")
           if data.get("policy", {}).get("activationAvailableInAmeer") is not False: errors.append("activationAvailableInAmeer must be false")
           if errors:
-              print("\\n".join("ERROR: " + e for e in errors), file=sys.stderr)
+              print("\n".join("ERROR: " + e for e in errors), file=sys.stderr)
               sys.exit(1)
           print("Compatibility registry validation passed.")
           PY
