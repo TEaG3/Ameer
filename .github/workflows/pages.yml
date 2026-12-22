@@ -1,10 +1,18 @@
-name: Deploy Ameer compatibility portal
+name: Validate and deploy Ameer browser portal
 
 on:
   push:
     branches: [release]
     paths:
       - "portal/**"
+      - "tools/validate_compatibility.py"
+      - "tests/**"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    paths:
+      - "portal/**"
+      - "tools/validate_compatibility.py"
+      - "tests/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -14,74 +22,52 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  validate-and-package-site:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
       - name: Validate compatibility registry
+        run: python3 tools/validate_compatibility.py
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Check browser portal entrypoint
         run: |
-          python3 -m json.tool portal/data/compatibility.json > /dev/null
-          python3 - <<'PY'
-          import json, re, sys
-          from pathlib import Path
-          data = json.loads(Path("portal/data/compatibility.json").read_text(encoding="utf-8"))
-          errors = []
-          allowed = {"upstream-claimed", "alpha-experimental", "research-only", "private-claim-unverified", "untested", "unsupported-by-current-evidence", "outside-ameer-claimed-range", "unknown"}
-          def number(value):
-              if not isinstance(value, str) or not re.fullmatch(r"\d{1,2}\.\d{2}", value):
-                  raise ValueError(f"invalid firmware version: {value!r}")
-              major, minor = value.split(".")
-              return int(major) * 10000 + int(minor)
-          if data.get("schemaVersion") != 3: errors.append("schemaVersion must be 3")
-          for console in ("PS4", "PS5"):
-              records = data.get("consoles", {}).get(console)
-              if not isinstance(records, list) or not records: errors.append(f"{console} records missing"); continue
-              for i, item in enumerate(records):
-                  label = f"{console}[{i}]"
-                  if item.get("status") not in allowed: errors.append(f"{label}: unknown status")
-                  if item.get("activationAvailable") is True: errors.append(f"{label}: activation must remain disabled")
-                  if item.get("testedByAmeer") is True: errors.append(f"{label}: unverified test claim")
-                  for value in item.get("exact", []):
-                      try: number(value)
-                      except ValueError as exc: errors.append(f"{label}: {exc}")
-                  bounds = item.get("range")
-                  if bounds:
-                      try:
-                          low = number(bounds.get("min"))
-                          high = number(bounds["max"]) if bounds.get("max") is not None else None
-                          if high is not None and low > high: errors.append(f"{label}: inverted range")
-                      except (ValueError, AttributeError) as exc: errors.append(f"{label}: invalid range ({exc})")
-                  for url in item.get("evidence", []):
-                      if not isinstance(url, str) or not url.startswith("https://"): errors.append(f"{label}: evidence must use HTTPS")
-          if data.get("policy", {}).get("activationAvailableInAmeer") is not False: errors.append("activationAvailableInAmeer must be false")
-          if errors:
-              print("\n".join("ERROR: " + e for e in errors), file=sys.stderr)
-              sys.exit(1)
-          print("Compatibility registry validation passed.")
-          PY
           test -s portal/index.html
+          test -s portal/data/compatibility.json
           grep -q "./data/compatibility.json" portal/index.html
           grep -q "normalizeVersion" portal/index.html
-      - name: Configure Pages
+
+      # A pull request can validate/package the static site without requiring
+      # the repository's Pages site to have been enabled yet.
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload site
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: portal
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: validate-and-package-site
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
