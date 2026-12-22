@@ -23,6 +23,18 @@
 | 14.22–14.42 | ادعاءات أو أبحاث جزئية لا تثبت سلسلة عامة قابلة لإعادة الإنتاج | غير مثبت | Private claim / research only |
 | أعلى من 14.42 | لا يوجد سجل أدلة كافٍ في هذه المراجعة | غير معروف | Unknown |
 
+## تحديث الحالة العامة لمساري 14.00 و14.10
+
+تُظهر مراجعة README والمشكلات العامة للمشاريع الأصلية في 22 ديسمبر 2026 أن Kraken/Inkjet يصف مساراً عاماً مبنياً على مدخل User's Guide/WebView مع مكوّن مضيف محلي، ويعلن تشغيل Debug Settings وHEN على 14.00 و14.10. لذلك صُنّف المساران هنا **عامّين لكن تجريبيين (Alpha/Beta)**، وليسَا دعماً مستقراً أو تكاملاً من Ameer.
+
+- مشروع Galberik يصف نفسه بأنه WebKit userland فقط، ويذكر أن ذلك وحده ليس jailbreak كاملاً؛ نطاقه المعلن 13.60 و14.00 و14.10، مع 14.20 وما بعده غير مدعوم في هذا المسار.
+- Kraken يضيف مكونات أخرى فوق مدخل المتصفح، لكنه يحتاج companion host محلياً؛ استضافة صفحة الويب وحدها على GitHub Pages لا تكفي.
+- توجد تقارير عامة عن محاولات تفشل بصورة متقطعة، كما يحذر المشروع من حالات Safe Mode قد تنتهي بإعادة تثبيت النظام وفقد بيانات المستخدم.
+- ادعاء اختبار حزمة مخصصة واحدة على 14.00 لا يثبت توافق الألعاب أو حزم FPKG عموماً. أما 14.10 فلا يُعامل كأنه يملك نتائج تشغيل مطابقة لـ14.00.
+- لا يوجد تكامل أو اختبار على جهاز فعلي من Ameer؛ تبقى حقول testedByAmeer=false وactivationAvailable=false.
+
+المصادر الأصلية: [Kraken/Inkjet](https://github.com/MotoSquid/PS5-Kraken-Jailbreak) · [Galberik Userland](https://github.com/Andrew-dll/galberik-userland) · [Kraken issues](https://github.com/MotoSquid/PS5-Kraken-Jailbreak/issues)
+
 ## ملاحظات على Kraken / Inkjet
 
 المصدر: https://github.com/MotoSquid/PS5-Kraken-Jailbreak
