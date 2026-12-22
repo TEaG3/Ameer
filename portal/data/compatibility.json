@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "project": "TEaG3/Ameer",
   "updatedAt": "2026-12-22",
   "sourceReview": {
@@ -27,7 +27,11 @@
         "hen": "nexHEN",
         "testedByAmeer": false,
         "activationAvailable": false,
-        "notes": "nexHEN README declares this range but requires a suitable exploit entry. No per-firmware Ameer validation."
+        "notes": "nexHEN README declares this range but requires a suitable exploit entry. No per-firmware Ameer validation.",
+        "range": {
+          "min": "4.74",
+          "max": "14.04"
+        }
       },
       {
         "firmware": ">14.04",
@@ -35,10 +39,40 @@
         "entry": null,
         "hen": null,
         "testedByAmeer": false,
-        "activationAvailable": false
+        "activationAvailable": false,
+        "range": {
+          "min": "14.05",
+          "max": null
+        }
+      },
+      {
+        "firmware": "Below 4.74",
+        "range": {
+          "min": "1.00",
+          "max": "4.73"
+        },
+        "status": "outside-ameer-claimed-range",
+        "entry": null,
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "notes": "Outside the firmware range declared by the current Ameer/nexHEN README; this is not a claim that no other exploit exists."
       }
     ],
     "PS5": [
+      {
+        "firmware": "1.00–6.XX",
+        "range": {
+          "min": "1.00",
+          "max": "6.99"
+        },
+        "status": "unknown",
+        "entry": null,
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "notes": "No Ameer-specific compatibility evidence recorded for this range."
+      },
       {
         "firmware": "7.00-13.60",
         "status": "upstream-claimed",
@@ -50,7 +84,11 @@
           "https://github.com/ntfargo/Relapse-Exploit",
           "https://github.com/xS3Cx/AniketosHEN"
         ],
-        "notes": "Upstream ranges only; Ameer integration and device validation are not established."
+        "notes": "Upstream ranges only; Ameer integration and device validation are not established.",
+        "range": {
+          "min": "7.00",
+          "max": "13.60"
+        }
       },
       {
         "firmware": "14.00",
@@ -69,7 +107,23 @@
         "evidence": [
           "https://github.com/MotoSquid/PS5-Kraken-Jailbreak"
         ],
-        "notes": "Latest upstream README reports a narrow 14.00 test. This is not an Ameer build or general game compatibility claim."
+        "notes": "Latest upstream README reports a narrow 14.00 test. This is not an Ameer build or general game compatibility claim.",
+        "exact": [
+          "14.00"
+        ]
+      },
+      {
+        "firmware": "14.01-14.02",
+        "status": "untested",
+        "entry": null,
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "notes": "No distinct public end-to-end path established in reviewed sources.",
+        "exact": [
+          "14.01",
+          "14.02"
+        ]
       },
       {
         "firmware": "14.10",
@@ -87,26 +141,86 @@
         "evidence": [
           "https://github.com/MotoSquid/PS5-Kraken-Jailbreak"
         ],
-        "notes": "Do not infer 14.00 P3/Fake-SELF test results apply to 14.10."
+        "notes": "Do not infer 14.00 P3/Fake-SELF test results apply to 14.10.",
+        "exact": [
+          "14.10"
+        ]
       },
       {
-        "firmware": "14.01-14.02",
-        "status": "untested",
+        "firmware": "14.20",
+        "exact": [
+          "14.20"
+        ],
+        "status": "research-only",
+        "entry": "Reported userland / Remote Lua Loader research",
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "notes": "Public reporting describes userland payload execution, not a verified kernel exploit, HEN, or complete jailbreak chain.",
+        "evidence": [
+          "https://twistedvoxel.com/ps5-firmware-14-20-exploit-discovered-hours-after-rollout/"
+        ]
+      },
+      {
+        "firmware": "14.22–14.23",
+        "exact": [
+          "14.22",
+          "14.23"
+        ],
+        "status": "private-claim-unverified",
+        "entry": "Private research claims / no public reproducible release",
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "notes": "Private demonstrations and claims have been reported, but no public reproducible source or Ameer integration has been verified.",
+        "evidence": [
+          "https://www.gamesradar.com/games/ps5s-latest-firmware-has-been-jailbroken-its-claimed-in-what-hackers-are-calling-the-finale-for-cracking-the-system/"
+        ]
+      },
+      {
+        "firmware": "14.40",
+        "exact": [
+          "14.40"
+        ],
+        "status": "private-claim-unverified",
+        "entry": "Private developer claim; no public reproducible package",
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "notes": "A developer publicly claimed a successful 14.40 jailbreak, but this is not a public, independently reproducible Ameer integration.",
+        "evidence": [
+          "https://www.gamesradar.com/games/ps5s-latest-firmware-has-been-jailbroken-its-claimed-in-what-hackers-are-calling-the-finale-for-cracking-the-system/"
+        ]
+      },
+      {
+        "firmware": "14.42",
+        "exact": [
+          "14.42"
+        ],
+        "status": "private-claim-unverified",
+        "entry": "Latest firmware; private compatibility claim not independently verified",
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "notes": "Firmware 14.42 was reported released on 2026-12-15. Claims that private methods remain compatible do not establish a public reproducible jailbreak.",
+        "evidence": [
+          "https://www.gamesradar.com/hardware/new-ps5-update-drops-days-after-hackers-apparently-jailbroke-the-previous-firmware-amid-dwindling-motivation-to-keep-up-with-sonys-patches/"
+        ]
+      },
+      {
+        "firmware": "Above 14.42",
+        "range": {
+          "min": "14.43",
+          "max": null
+        },
+        "status": "unknown",
         "entry": null,
         "hen": null,
         "testedByAmeer": false,
         "activationAvailable": false,
-        "notes": "No distinct public end-to-end path established in reviewed sources."
-      },
-      {
-        "firmware": "14.20-14.42",
-        "status": "unsupported-by-current-evidence",
-        "entry": null,
-        "hen": null,
-        "testedByAmeer": false,
-        "activationAvailable": false,
-        "notes": "The WebKit entry used by Kraken is reported patched from 14.20; no independently verified public end-to-end path found in reviewed sources."
+        "notes": "No evidence reviewed for firmware versions newer than 14.42."
       }
     ]
-  }
+  },
+  "selectionMode": "manual-firmware-entry"
 }

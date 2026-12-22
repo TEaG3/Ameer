@@ -1,80 +1,83 @@
-# مصفوفة توافق TEaG3/Ameer — تحديث Kraken/Inkjet
+# مصفوفة توافق TEaG3/Ameer — سجل متعدد الإصدارات
 
-**تاريخ مراجعة المصادر:** 2026-12-22  
-**الغرض:** سجل أدلة للبوابة؛ لا يمثل شهادة توافق أو حزمة تفعيل صادرة عن Ameer.
+**تاريخ المراجعة:** 2026-12-22  
+**النطاق:** سجل أدلة PS4 وPS5 للبوابة، وليس شهادة توافق أو إصدار تفعيل.
 
-## 1. منهجية التقييم
+## منهجية التسجيل
 
-تُقيّم كل طبقة بصورة مستقلة: مدخل المتصفح، userland، kernel، HEN، دعم الحزم، ثم اختبار Ameer على جهاز فعلي. وجود دليل لطبقة لا يثبت بقية الطبقات.
+تستقبل البوابة رقم Firmware يدوياً وتبحث عن سجل مطابق أو نطاق موثق. إذا لم يوجد سجل، تعرض «لا توجد بيانات موثوقة». هذا لا يعني استحالة وجود ثغرة؛ بل يعني أن Ameer لا يملك دليلاً موثقاً.
 
-- **Upstream-claimed:** نطاق معلن من المشروع الأصلي، ولم يختبره Ameer.
-- **Alpha / Experimental:** مسار عام تجريبي مع مخاطر أو وظائف غير مكتملة.
-- **Research-only:** بحث أو إثبات جزئي لا يساوي إصداراً عاماً جاهزاً.
-- **Untested:** لا يوجد دليل كافٍ.
-- **Unsupported-by-current-evidence:** لا ينبغي عرضه كمسار متاح.
+الحالات:
+- `upstream-claimed`: دعم معلن من المشروع الأصلي، لم يختبره Ameer.
+- `alpha-experimental`: إصدار تجريبي مع مخاطر وعدم استقرار.
+- `research-only`: دليل بحثي جزئي لا يثبت Kernel/HEN.
+- `private-claim-unverified`: ادعاء خاص أو عرض غير منشور، غير قابل لإعادة الاختبار العام.
+- `untested` / `unknown`: لا توجد أدلة كافية.
+- `unsupported-by-current-evidence`: لا يوجد دليل حالي يسمح بإعلان الدعم.
 
-## 2. PS4
+## PS5
+
+| Firmware | أحدث دليل عام تمت مراجعته | حالة Ameer |
+|---|---|---|
+| 1.00–6.99 | لا يوجد في ملفات Ameer/المصادر المراجعة مسار موثق لهذا النطاق | غير مثبت |
+| 7.00–13.60 | Relapse يعلن نطاقاً حتى 13.60؛ AniketosHEN يعلن 4.03–13.60 | دعم معلن من المصدر، غير مختبر داخل Ameer |
+| 14.00 | Kraken/Inkjet منشور كمسار تجريبي عبر User's Guide، مع HEN معدل محلياً. تحذيرات Safe Mode وإعادة تثبيت النظام وفقد البيانات منشورة | Alpha / Experimental |
+| 14.10 | Kraken/Inkjet يعلن دعمه، لكن الأدلة على ميزات HEN والحزم أضيق ولا تبرر تعميم نتائج 14.00 | Alpha / Experimental |
+| 14.20 | تقارير عن userland/Remote Lua Loader؛ لا تثبت Kernel exploit أو HEN متكاملاً. مدخل WebKit في Kraken موصوف بأنه patched ابتداءً من 14.20 | Research-only |
+| 14.22–14.23 | تقارير عن عروض/ادعاءات خاصة، دون سلسلة عامة قابلة لإعادة الإنتاج ضمن المصادر المراجعة | Private claim unverified |
+| 14.40 | ادعاء مطور عن نجاح خاص، دون إصدار عام مستقل قابل للاختبار | Private claim unverified |
+| 14.42 | آخر إصدار نظام PS5 أُعلن عنه في 15 ديسمبر 2026؛ توجد ادعاءات بأن مساراً خاصاً لا يزال متوافقاً، دون حزمة عامة موثقة | Private claim unverified |
+| أعلى من 14.42 | لا توجد بيانات مراجعة | Unknown |
+
+### Kraken / Inkjet
+
+المستودع: https://github.com/MotoSquid/PS5-Kraken-Jailbreak
+
+- يعلن 14.00 و14.10 فقط.
+- يصف نفسه بأنه Early Alpha/Beta.
+- يحتاج مسار User's Guide إلى صفحة مستضافة على الشبكة المحلية؛ ليس صفحة مستقلة تعمل بلا مكونات مساعدة.
+- تحذر تقارير المشروع من حالات Safe Mode قد تتطلب إعادة تثبيت النظام مع فقدان بيانات المستخدم.
+- لا يثبت نجاح HEN وجود دعم عام لجميع الألعاب أو FPKG.
+- نسخة AniketosHEN المستخدمة على 14.x منفذ معدل محلياً؛ لا تساوي نطاق المشروع الأصلي الرسمي.
+- لا يُعمم أي اختبار على Firmware آخر.
+
+### Relapse وAniketosHEN
+
+- Relapse: https://github.com/ntfargo/Relapse-Exploit — النطاق المعلن حتى 13.60.
+- AniketosHEN: https://github.com/xS3Cx/AniketosHEN — النطاق الرسمي المعلن 4.03–13.60.
+- لا تعني هذه الادعاءات أن Ameer دمج السلسلة أو اختبرها على جهاز.
+
+## PS4
 
 | Firmware | الدليل | حالة Ameer |
 |---|---|---|
-| 4.74–14.04 | README nexHEN يعلن هذا النطاق، مع ضرورة وجود مدخل exploit مناسب لكل إصدار | Upstream-claimed؛ لم يثبت اختبار كل إصدار داخل Ameer |
-| أعلى من 14.04 | خارج النطاق المعلن في README المفحوص | Unsupported-by-current-evidence |
+| أقل من 4.74 | خارج النطاق المعلن في README المفحوص | خارج نطاق Ameer المعلن؛ لا حكم على بقية المشاريع |
+| 4.74–14.04 | README الخاص بـnexHEN يعلن هذا النطاق ويشترط مدخل exploit مناسباً | Upstream-claimed؛ لا يوجد اختبار لكل إصدار في Ameer |
+| أعلى من 14.04 | خارج النطاق المعلن | Unsupported-by-current-evidence |
 
-## 3. PS5
+## طريقة التوسع إلى كل الإصدارات
 
-| Firmware | الدليل المنشور | التقييم |
-|---|---|---|
-| 7.00–13.60 | Relapse يعلن النطاق حتى 13.60؛ AniketosHEN يعلن دعماً رسمياً 4.03–13.60 | Upstream-claimed؛ دمج Ameer غير مختبر |
-| 14.00 | Kraken/Inkjet يعلن مدخل User's Guide وسلسلة عامة تجريبية. README الحالي يذكر اختباراً على جهاز Retail 14.00 لـHEN وkstuff-ng no-TF P3 واختبار Fake-SELF مخصص | Alpha / Experimental؛ ليس إصدار Ameer ولا ضماناً عاماً لتوافق الألعاب |
-| 14.10 | Kraken/Inkjet يعلن المسار. README يذكر تحققاً مستقلاً سابقاً من تثبيت FPKG patch على 14.10، لكنه يصرح أن إطلاق Fake-SELF/P3 على 14.10 لم يُختبر بعد | Alpha / Experimental؛ أدلة جزئية لا تثبت اكتمال دعم الحزم |
-| 14.01–14.02 | لا يوجد ضمن المصادر المراجعة مسار عام موثق لهذه الإصدارات تحديداً | Untested |
-| 14.20–14.42 | مدخل WebKit الذي تعتمد عليه سلسلة Kraken موصوف بأنه مصحح ابتداءً من 14.20؛ لا يوجد دليل عام مستقل على سلسلة متكاملة ضمن المصادر المراجعة | Unsupported-by-current-evidence |
+1. إدخال رقم Firmware بدقة في البوابة.
+2. البحث عن دليل مستقل لكل طبقة: مدخل المتصفح، userland، kernel، HEN، ميزات النظام.
+3. تسجيل المصدر الأصلي وتاريخ المراجعة وحدود الاختبار.
+4. إبقاء الإصدار Unknown أو Research-only حتى ظهور مصدر عام قابل للتحقق.
+5. لا يُعلن Ameer support قبل بناء منفصل واختبار تكامل موثق واختبار جهاز مناسب.
+6. لا يتم تنزيل أو تشغيل ملفات تنفيذية من مصادر غير مدققة، ولا تعرض الواجهة زر تفعيل غير مثبت.
 
-## 4. ما الذي تغير في Kraken/Inkjet؟
+## حالة تنفيذ البوابة
 
-المستودع الأصلي: https://github.com/MotoSquid/PS5-Kraken-Jailbreak
+- صفحة RTL ثابتة في `portal/index.html`.
+- سجل بيانات مستقل في `portal/data/compatibility.json`.
+- البحث يتم بإدخال Firmware يدوياً، مع مطابقة النطاقات المسجلة.
+- سيتم نشر `portal/` عبر GitHub Actions / GitHub Pages بعد تفعيل Pages في إعدادات المستودع إذا لم يكن مفعلاً.
+- لا يوجد حالياً ادعاء بأن Ameer يفعّل كل الإصدارات؛ السجل يميز بين المعلن والتجريبي والخاص وغير المعروف.
 
-- يصف المشروع نفسه بأنه **EARLY ALPHA / BETA**.
-- يعلن Inkjet كواجهة إطلاق عبر User's Guide، لكن سلسلة التشغيل تعتمد على مضيف محلي وموارد خارج صفحة الويب؛ لذلك لا نصفه بأنه صفحة ويب مستقلة بالكامل.
-- README الحالي يذكر تحسينات موثقة لـ14.00، وفشل المحاولة الأولى قد يحدث بسبب عامل احتمالي؛ لا يعني ذلك أن كل محاولة أو كل جهاز سينجح.
-- README يذكر kstuff-ng no-TF P3 كتجريبي: تحقق على Retail 14.00 من Fake-SELF test package محدد، بينما 14.10 لديه تحقق أضيق من تثبيت patch في بناء سابق، ولم يثبت إطلاق Fake-SELF/P3 عليه.
-- لا يجوز تعميم اختبار حزمة homebrew تجريبية واحدة إلى توافق عام مع ألعاب FPKG أو جميع التطبيقات.
-- يحذر المشروع من بلاغات Safe Mode قد تتطلب إعادة تثبيت النظام وفقدان بيانات المستخدم. المخاطر المعلنة تجعل المسار غير مناسب لتقديمه كخيار مستقر.
-- AniketosHEN الأصلي يعلن 4.03–13.60؛ منفذ 14.x المذكور في Kraken محلي التعديل ولا يصبح بذلك إصداراً رسمياً من AniketosHEN.
-- ترخيص Kraken المعلن MIT؛ لكن أي استيراد فعلي يتطلب مراجعة كل ملف ومصدره وإشعاراته واعتمادياته، وليس الاكتفاء بترخيص المستودع الأعلى.
+## مصادر حديثة
 
-## 5. مصادر وتقنيات ذات صلة
-
-- **Relapse:** https://github.com/ntfargo/Relapse-Exploit — نطاق معلن حتى 13.60.
-- **Kraken/Inkjet:** https://github.com/MotoSquid/PS5-Kraken-Jailbreak — مسار تجريبي 14.00/14.10.
-- **AniketosHEN:** https://github.com/xS3Cx/AniketosHEN — HEN/Toolbox مستقل، والنطاق الرسمي المعلن حتى 13.60.
-- **kstuff-ng:** https://github.com/EchoStretch/kstuff-ng — مشروع منفصل؛ دعم 14.x الوارد في Kraken تجريبي ومحدد، ولا يثبت توافق كل الميزات.
-- **PS5 Developer Wiki:** https://www.psdevwiki.com/ps5/Vulnerabilities — مرجع بحثي متغير، وليس شهادة اختبار Ameer.
-
-## 6. سياسة عرض النتائج في بوابة Ameer
-
-1. يطلب الموقع من المستخدم اختيار المنصة وإدخال Firmware يدوياً؛ لا يعتمد على User-Agent لتخمين إصدار النظام.
-2. يعرض الحالة والدليل ودرجة الثقة وتاريخ المراجعة.
-3. لا يظهر زر تفعيل أو تنزيل exploit/payload من Ameer؛ لا توجد حزمة Ameer معتمدة أو مختبرة.
-4. لا تعرض حالات البحث أو Alpha على أنها دعم مستقر.
-5. لا تعمم اختبار 14.00 على 14.10، ولا تعمم اختبار Fake-SELF واحد على جميع ألعاب FPKG.
-6. لا تظهر أي توصية بتحديث النظام أو الرجوع عنه؛ يُحال المستخدم إلى وثائق Sony الرسمية عند الحاجة.
-7. لا يُضاف أي ملف تنفيذي أو حمولة من مشروع خارجي إلى Ameer قبل تدقيق مستقل للترخيص والمصدر والبصمة والاعتماديات واختبارات السلامة.
-
-## 7. حالة Ameer
-
-- تم دمج وثائق التدقيق ومصفوفة التوافق وسجل JSON السابق في release.
-- هذا التحديث يضيف واجهة معلومات ثابتة تقرأ سجل التوافق فقط.
-- لم يتم استيراد exploit chain أو HEN أو ملفات ELF/payload من Kraken أو AniketosHEN.
-- لم يثبت بناء PS5 خاص بـAmeer أو تشغيله على جهاز فعلي.
-- لم يتم إعداد GitHub Pages أو تأكيد رابط نشر للموقع.
-- أي عبارة «مدعوم في Ameer» تظل غير صحيحة حتى ينجح البناء والاختبار المستقلان.
-
-## 8. مراجع مباشرة
-
-- Ameer README: https://github.com/TEaG3/Ameer/blob/release/README.md
-- Ameer build workflow: https://github.com/TEaG3/Ameer/blob/release/.github/workflows/build.yml
-- Kraken README: https://github.com/MotoSquid/PS5-Kraken-Jailbreak
-- Kraken known limitation: https://github.com/MotoSquid/PS5-Kraken-Jailbreak/issues/1
-- Kraken issue tracker: https://github.com/MotoSquid/PS5-Kraken-Jailbreak/issues
-- AniketosHEN README: https://github.com/xS3Cx/AniketosHEN
+- Kraken / Inkjet status: https://www.f0il.com/kraken-brings-a-public-homebrew-jailbreak-to-ps5-firmware-14-00-and-14-10-but-its-author-warns-of-forced-system-resets/
+- Kraken upstream: https://github.com/MotoSquid/PS5-Kraken-Jailbreak
+- Relapse: https://github.com/ntfargo/Relapse-Exploit
+- AniketosHEN: https://github.com/xS3Cx/AniketosHEN
+- 14.20 userland reporting: https://twistedvoxel.com/ps5-firmware-14-20-exploit-discovered-hours-after-rollout/
+- 14.40 private claim reporting: https://www.gamesradar.com/games/ps5s-latest-firmware-has-been-jailbroken-its-claimed-in-what-hackers-are-calling-the-finale-for-cracking-the-system/
+- 14.42 update and private claim context: https://www.gamesradar.com/hardware/new-ps5-update-drops-days-after-hackers-apparently-jailbroke-the-previous-firmware-amid-dwindling-motivation-to-keep-up-with-sonys-patches/
