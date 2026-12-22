@@ -41,7 +41,7 @@ const consoleSelect=document.getElementById('console'),firmwareSelect=document.g
 let registry=null;
 const labels={'upstream-claimed':'دعم معلن من المصدر الأصلي','alpha-experimental':'تجريبي — غير مستقر','research-only':'بحث userland فقط','private-claim-unverified':'ادعاء خاص غير متحقق علنياً','untested':'غير مختبر / لا دليل كافٍ','unsupported-by-current-evidence':'لا يوجد دعم مثبت','outside-ameer-claimed-range':'خارج نطاق Ameer المعلن','unknown':'لا توجد بيانات موثوقة'};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function versionNum(v){const p=String(v||'').trim().split('.');if(p.length<2||p.some(x=>!/^\\d+$/.test(x)))return null;return Number(p[0])*10000+Number(p[1]);}
+function versionNum(v){const p=String(v||'').trim().split('.');if(p.length<2||p.some(x=>!/^\d+$/.test(x)))return null;return Number(p[0])*10000+Number(p[1]);}
 function findRecord(consoleName,version){const list=registry.consoles[consoleName]||[];const n=versionNum(version);if(n===null)return null;return list.find(x=>(x.exact||[]).includes(version.trim()))||list.find(x=>{if(!x.range)return false;const lo=versionNum(x.range.min),hi=x.range.max?versionNum(x.range.max):Infinity;return lo!==null&&n>=lo&&n<=hi;})||null;}
 function populate(){render();}
 function render(){const version=firmwareSelect.value.trim();const item=findRecord(consoleSelect.value,version);if(!item){result.innerHTML='<p>لا توجد أدلة مسجلة لهذا الإصدار. سيظهر كغير متحقق حتى تُراجع مصادره وتُختبر سلسلة التوافق.</p><div class="warning">عدم وجود سجل لا يعني أن الجهاز غير قابل للاستغلال؛ يعني فقط أن Ameer لا يملك دليلاً موثقاً لهذا الإصدار.</div>';return;}
