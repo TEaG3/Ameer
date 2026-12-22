@@ -115,9 +115,9 @@ $('hash').addEventListener('click',async()=>{
  const f=$('file').files[0],expected=$('expected').value.trim().toLowerCase(),out=$('hashresult');
  if(!f){out.textContent='اختر ملفاً أولاً.';return;}
  if(!/^[a-f0-9]{64}$/.test(expected)){out.textContent='أدخل بصمة SHA-256 مرجعية صحيحة من 64 خانة.';return;}
- if(!crypto?.subtle){out.textContent='واجهة Web Crypto غير متاحة في هذا السياق؛ افتح Ameer عبر HTTPS ومتصفح يدعمها.';return;}
+ if(!globalThis.crypto?.subtle){out.textContent='واجهة Web Crypto غير متاحة في هذا السياق؛ افتح Ameer عبر HTTPS ومتصفح يدعمها.';return;}
  out.textContent='جارٍ حساب البصمة محلياً…';
- try{const digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());const actual=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');const ok=actual===expected;out.innerHTML='<b class="'+(ok?'':'bad')+'">'+(ok?'تطابق البصمة':'البصمة غير متطابقة')+'</b><br>الملف: '+esc(f.name)+'<br>SHA-256: <code>'+actual+'</code><br>لم يتم رفع الملف أو تشغيله.';}catch(e){out.textContent='تعذر حساب البصمة: '+e.message;}
+ try{const digest=await globalThis.crypto.subtle.digest('SHA-256',await f.arrayBuffer());const actual=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');const ok=actual===expected;out.innerHTML='<b class="'+(ok?'':'bad')+'">'+(ok?'تطابق البصمة':'البصمة غير متطابقة')+'</b><br>الملف: '+esc(f.name)+'<br>SHA-256: <code>'+actual+'</code><br>لم يتم رفع الملف أو تشغيله.';}catch(e){out.textContent='تعذر حساب البصمة: '+e.message;}
 });
 fetch('./data/compatibility.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(d=>{registry=d;review();}).catch(()=>{$('state').textContent='تعذر تحميل السجل';$('state').className='status bad';$('compat').textContent='تعذر تحميل بيانات التوافق. تحقق من نشر portal/data/compatibility.json.';});
 </script>
