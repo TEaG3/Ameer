@@ -238,5 +238,11 @@
       }
     ]
   },
-  "selectionMode": "manual-firmware-entry"
+  "selectionMode": "manual-firmware-entry",
+  "coveragePolicy": {
+    "platform": "PS5",
+    "versionResolution": "all syntactically valid firmware versions",
+    "evidenceRule": "unknown versions are displayed explicitly as unverified; no compatibility is inferred",
+    "note": "A complete version index is not proof of exploit, kernel, HEN, or device support."
+  }
 }
