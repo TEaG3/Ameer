@@ -28,16 +28,15 @@ select,input{width:100%;background:#080B10;color:var(--text);border:1px solid #f
 <body>
 <div class="wrap">
 <header><div class="brand">TEaG3 <b>AMEER</b></div><div class="tag">بوابة معلومات التوافق · إصدار تجريبي</div></header>
-<section class="hero"><div class="kicker">PLAYSTATION COMPATIBILITY</div><h1>تحقق من حالة إصدار جهازك</h1><p>اختر المنصة وأدخل رقم إصدار النظام لعرض الأدلة العامة وحالة التحقق. هذه البوابة معلوماتية فقط؛ لا تنفذ استغلالاً ولا تحمل ملفات تنفيذية.</p></section>
+<section class="hero"><div class="kicker">PLAYSTATION COMPATIBILITY</div><h1>تحقق من حالة إصدار جهازك</h1><p>أدخل رقم إصدار نظام PS5 لعرض الأدلة العامة وحالة التحقق. هذه بوابة PS5 معلوماتية فقط؛ لا تنفذ استغلالاً ولا تحمل ملفات تنفيذية.</p></section>
 <section class="controls">
-<div class="field"><label for="console">المنصة</label><select id="console"><option value="PS5">PlayStation 5</option><option value="PS4">PlayStation 4</option></select></div>
-<div class="field"><label for="firmware">إصدار النظام / نطاقه</label><input id="firmware" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="مثال: 14.00" value="14.00"></div>
+<div class="field"><label for="firmware">إصدار نظام PlayStation 5</label><input id="firmware" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="مثال: 14.00" value="14.00"></div>
 </section>
 <section id="result" class="result" aria-live="polite"><p>جارٍ تحميل سجل التوافق…</p></section>
-<div class="foot">TEaG3 / AMEER · المعلومات مرتبطة بالأدلة المنشورة بتاريخ 22 ديسمبر 2026. أدخل رقم الإصدار بدقة. لا يوجد حالياً تفعيل أو تنزيل معتمد من Ameer.</div>
+<div class="foot">TEaG3 / AMEER · PS5 فقط · المعلومات مرتبطة بالأدلة المنشورة بتاريخ 22 ديسمبر 2026. أدخل رقم الإصدار بدقة. لا يوجد حالياً تفعيل أو تنزيل معتمد من Ameer.</div>
 </div>
 <script>
-const consoleSelect=document.getElementById('console'),firmwareSelect=document.getElementById('firmware'),result=document.getElementById('result');
+const firmwareSelect=document.getElementById('firmware'),result=document.getElementById('result');
 let registry=null;
 const labels={'upstream-claimed':'دعم معلن من المصدر الأصلي','alpha-experimental':'تجريبي — غير مستقر','research-only':'بحث userland فقط','private-claim-unverified':'ادعاء خاص غير متحقق علنياً','untested':'غير مختبر / لا دليل كافٍ','unsupported-by-current-evidence':'لا يوجد دعم مثبت','outside-ameer-claimed-range':'خارج نطاق Ameer المعلن','unknown':'لا توجد بيانات موثوقة'};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -45,12 +44,12 @@ function normalizeVersion(v){const m=String(v||'').trim().match(new RegExp('^(\\
 function versionNum(v){const normalized=normalizeVersion(v);if(!normalized)return null;const p=normalized.split('.');return Number(p[0])*10000+Number(p[1]);}
 function findRecord(consoleName,version){const normalized=normalizeVersion(version);if(!normalized)return null;const list=registry.consoles[consoleName]||[];const n=versionNum(normalized);return list.find(x=>(x.exact||[]).includes(normalized))||list.find(x=>{if(!x.range)return false;const lo=versionNum(x.range.min),hi=x.range.max?versionNum(x.range.max):Infinity;return lo!==null&&n>=lo&&n<=hi;})||null;}
 function populate(){render();}
-function render(){const version=firmwareSelect.value.trim();const normalized=normalizeVersion(version);if(!normalized){result.innerHTML='<p>صيغة الإصدار غير صحيحة.</p><div class="warning">اكتب الإصدار بصيغة رقمين مفصولين بنقطة، مثل 14.00 أو 10.01.</div>';return;}const item=findRecord(consoleSelect.value,normalized);if(!item){result.innerHTML='<p>لا توجد أدلة مسجلة لهذا الإصدار. سيظهر كغير متحقق حتى تُراجع مصادره وتُختبر سلسلة التوافق.</p><div class="warning">عدم وجود سجل لا يعني أن الجهاز غير قابل للاستغلال؛ يعني فقط أن Ameer لا يملك دليلاً موثقاً لهذا الإصدار.</div>';return;}
+function render(){const version=firmwareSelect.value.trim();const normalized=normalizeVersion(version);if(!normalized){result.innerHTML='<p>صيغة الإصدار غير صحيحة.</p><div class="warning">اكتب الإصدار بصيغة رقمين مفصولين بنقطة، مثل 14.00 أو 10.01.</div>';return;}const item=findRecord('PS5',normalized);if(!item){result.innerHTML='<p>لا توجد أدلة مسجلة لهذا الإصدار. سيظهر كغير متحقق حتى تُراجع مصادره وتُختبر سلسلة التوافق.</p><div class="warning">عدم وجود سجل لا يعني أن الجهاز غير قابل للاستغلال؛ يعني فقط أن Ameer لا يملك دليلاً موثقاً لهذا الإصدار.</div>';return;}
 const status=item.status||'untested';const cls=status==='upstream-claimed'?'good':(status==='unsupported-by-current-evidence'||status==='private-claim-unverified')?'bad':'';
 const evidence=(item.evidence||[]).map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">المصدر المرجعي ↗</a>').join('');
 const details=item.featureEvidence?'<div class="meta">'+Object.entries(item.featureEvidence).map(([k,v])=>'<span class="pill">'+esc(k)+': '+esc(v)+'</span>').join('')+'</div>':'';
-result.innerHTML='<div class="topline"><div class="firmware">'+esc(consoleSelect.value)+' · '+esc(normalized)+'</div><span class="status '+cls+'">'+esc(labels[status]||status)+'</span></div><h2>نتيجة مراجعة الأدلة</h2><p><b>مدخل المتصفح:</b> '+esc(item.entry||'غير مثبت')+'</p><p><b>HEN:</b> '+esc(item.hen||'لا يوجد مسار مثبت')+'</p><p><b>حالة اختبار Ameer:</b> '+(item.testedByAmeer?'مختبر':'لم يختبر')+'</p><p>'+esc(item.notes||'لا توجد تفاصيل إضافية.')+'</p>'+details+(item.risk?'<div class="warning"><b>تحذير:</b> '+esc(item.risk)+'</div>':'')+'<div class="links">'+evidence+'</div><div class="warning">لا يوجد زر تفعيل أو تنزيل؛ لا تعتبر الحالة المعلنة من مشروع خارجي دليلاً على دعم Ameer.</div>';}
+result.innerHTML='<div class="topline"><div class="firmware">'+esc('PS5')+' · '+esc(normalized)+'</div><span class="status '+cls+'">'+esc(labels[status]||status)+'</span></div><h2>نتيجة مراجعة الأدلة</h2><p><b>مدخل المتصفح:</b> '+esc(item.entry||'غير مثبت')+'</p><p><b>HEN:</b> '+esc(item.hen||'لا يوجد مسار مثبت')+'</p><p><b>حالة اختبار Ameer:</b> '+(item.testedByAmeer?'مختبر':'لم يختبر')+'</p><p>'+esc(item.notes||'لا توجد تفاصيل إضافية.')+'</p>'+details+(item.risk?'<div class="warning"><b>تحذير:</b> '+esc(item.risk)+'</div>':'')+'<div class="links">'+evidence+'</div><div class="warning">لا يوجد زر تفعيل أو تنزيل؛ لا تعتبر الحالة المعلنة من مشروع خارجي دليلاً على دعم Ameer.</div>';}
 fetch('./data/compatibility.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{registry=data;populate();}).catch(()=>{result.innerHTML='<p>تعذر تحميل سجل التوافق. افتح الصفحة من استضافة تدعم ملفات JSON أو تحقق من المسار portal/data/compatibility.json.</p>';});
-consoleSelect.addEventListener('change',populate);firmwareSelect.addEventListener('input',render);
+firmwareSelect.addEventListener('input',render);
 </script>
 </body></html>
