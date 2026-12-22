@@ -1,10 +1,20 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "project": "TEaG3/Ameer",
   "updatedAt": "2026-12-22",
+  "sourceReview": {
+    "date": "2026-12-22",
+    "upstreams": [
+      "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
+      "https://github.com/xS3Cx/AniketosHEN",
+      "https://github.com/ntfargo/Relapse-Exploit",
+      "https://www.psdevwiki.com/ps5/Vulnerabilities"
+    ]
+  },
   "policy": {
     "requireManualFirmwareConfirmation": true,
     "allowUntestedActivation": false,
+    "activationAvailableInAmeer": false,
     "requireVerifiedSourceAndSha256ForDownloads": true,
     "showExperimentalPathsAsActivationReady": false
   },
@@ -13,16 +23,16 @@
       {
         "firmware": "4.74-14.04",
         "status": "upstream-claimed",
-        "entry": "unknown-per-firmware",
+        "entry": "varies-by-firmware",
         "hen": "nexHEN",
         "testedByAmeer": false,
         "activationAvailable": false,
-        "notes": "nexHEN README declares this range but requires a suitable exploit entry first. No per-firmware Ameer validation is recorded."
+        "notes": "nexHEN README declares this range but requires a suitable exploit entry. No per-firmware Ameer validation."
       },
       {
         "firmware": ">14.04",
         "status": "unsupported-by-current-evidence",
-        "entry": "unknown",
+        "entry": null,
         "hen": null,
         "testedByAmeer": false,
         "activationAvailable": false
@@ -33,59 +43,69 @@
         "firmware": "7.00-13.60",
         "status": "upstream-claimed",
         "entry": "Relapse",
-        "hen": "Ameer/nexHEN integration not validated",
+        "hen": "AniketosHEN / nexHEN upstream projects",
         "testedByAmeer": false,
         "activationAvailable": false,
         "evidence": [
-          "https://github.com/ntfargo/Relapse-Exploit"
+          "https://github.com/ntfargo/Relapse-Exploit",
+          "https://github.com/xS3Cx/AniketosHEN"
         ],
-        "notes": "Upstream range only; does not prove Ameer build or device compatibility."
+        "notes": "Upstream ranges only; Ameer integration and device validation are not established."
       },
       {
         "firmware": "14.00",
         "status": "alpha-experimental",
         "entry": "Kraken/Inkjet",
-        "hen": "Locally patched AniketosHEN port in upstream Kraken",
+        "hen": "Locally patched AniketosHEN port in Kraken",
         "testedByAmeer": false,
         "activationAvailable": false,
-        "risk": "Upstream warns of early alpha/beta status and reports of Safe Mode recovery requiring system reinstall and potential user-data loss.",
+        "featureEvidence": {
+          "henOnRetail": "upstream-reported",
+          "kstuffNgNoTfP3": "upstream-reported-on-retail-14.00",
+          "fakeSelfTest": "one-custom-test-package",
+          "generalFpkgCompatibility": "not-established"
+        },
+        "risk": "Kraken labels the release early alpha/beta and reports Safe Mode recovery cases that may require system reinstall and cause user-data loss.",
         "evidence": [
-          "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
-          "https://github.com/MotoSquid/PS5-Kraken-Jailbreak/issues/1",
-          "https://github.com/MotoSquid/PS5-Kraken-Jailbreak/issues/2"
+          "https://github.com/MotoSquid/PS5-Kraken-Jailbreak"
         ],
-        "notes": "Not integrated into Ameer. No stable activation or package-install support is claimed."
+        "notes": "Latest upstream README reports a narrow 14.00 test. This is not an Ameer build or general game compatibility claim."
       },
       {
         "firmware": "14.10",
         "status": "alpha-experimental",
         "entry": "Kraken/Inkjet",
-        "hen": "Locally patched AniketosHEN port in upstream Kraken",
+        "hen": "Locally patched AniketosHEN port in Kraken",
         "testedByAmeer": false,
         "activationAvailable": false,
-        "risk": "Upstream warns of early alpha/beta status and reports of Safe Mode recovery requiring system reinstall and potential user-data loss.",
+        "featureEvidence": {
+          "henChain": "upstream-claimed",
+          "kstuffNgPatchInstall": "earlier-independent-verification-reported",
+          "fakeSelfLaunch": "untested"
+        },
+        "risk": "Kraken labels the release early alpha/beta and reports Safe Mode recovery cases that may require system reinstall and cause user-data loss.",
         "evidence": [
-          "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
-          "https://github.com/MotoSquid/PS5-Kraken-Jailbreak/issues/1"
+          "https://github.com/MotoSquid/PS5-Kraken-Jailbreak"
         ],
-        "notes": "Not integrated into Ameer. Experimental kstuff-ng no-TF references do not establish general FPKG support."
+        "notes": "Do not infer 14.00 P3/Fake-SELF test results apply to 14.10."
       },
       {
         "firmware": "14.01-14.02",
         "status": "untested",
-        "entry": "unknown",
+        "entry": null,
         "hen": null,
         "testedByAmeer": false,
-        "activationAvailable": false
+        "activationAvailable": false,
+        "notes": "No distinct public end-to-end path established in reviewed sources."
       },
       {
         "firmware": "14.20-14.42",
         "status": "unsupported-by-current-evidence",
-        "entry": "public browser entry not established in reviewed sources",
+        "entry": null,
         "hen": null,
         "testedByAmeer": false,
         "activationAvailable": false,
-        "notes": "Reviewed WebKit entry used by Kraken is reported patched from 14.20. No verified public Ameer chain is recorded."
+        "notes": "The WebKit entry used by Kraken is reported patched from 14.20; no independently verified public end-to-end path found in reviewed sources."
       }
     ]
   }
