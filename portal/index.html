@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080B10">
+<title>TEaG3 Ameer | بوابة التوافق</title>
+<style>
+:root{color-scheme:dark;--bg:#080B10;--panel:#111923;--green:#76FF03;--blue:#00C8FF;--gold:#F5B942;--red:#FF626B;--text:#F4F7FA;--muted:#8996A7;--line:#ffffff18}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#143047 0,transparent 48%),linear-gradient(145deg,#080B10,#0b1119 60%,#080B10);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(920px,calc(100% - 28px));margin:0 auto;padding:30px 0 54px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{font-weight:900;letter-spacing:.08em;font-size:22px}.brand b{color:var(--green)}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:99px}
+.hero{padding:28px;border:1px solid #76ff0333;border-radius:22px;background:linear-gradient(130deg,#111923ed,#0c131bd9);box-shadow:0 20px 80px #0006}
+.kicker{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.12em}.hero h1{font-size:clamp(28px,5vw,42px);margin:10px 0}.hero p{color:var(--muted);line-height:1.9;margin:0;max-width:700px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.field{background:#111923;border:1px solid var(--line);padding:15px;border-radius:15px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}
+select{width:100%;background:#080B10;color:var(--text);border:1px solid #ffffff24;border-radius:10px;padding:12px;font:inherit;outline-color:var(--green)}
+.result{background:#111923;border:1px solid var(--line);border-radius:20px;padding:22px;min-height:180px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.firmware{font-size:22px;font-weight:800}.status{font-size:12px;padding:7px 11px;border-radius:99px;background:#f5b94220;color:var(--gold);border:1px solid #f5b94255}
+.status.good{color:var(--green);background:#76ff0315;border-color:#76ff0355}.status.bad{color:var(--red);background:#ff626b15;border-color:#ff626b55}
+.result h2{font-size:18px;margin:20px 0 8px}.result p{color:#c5ced8;line-height:1.85;margin:7px 0}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 9px}
+.warning{margin-top:18px;padding:14px 16px;border-right:3px solid var(--gold);background:#f5b9420d;border-radius:10px;color:#f2d99e;line-height:1.8;font-size:13px}
+.links{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}.links a{color:var(--blue);text-decoration:none;font-size:13px}.links a:hover{text-decoration:underline}
+.foot{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.9;text-align:center}
+@media(max-width:600px){.controls{grid-template-columns:1fr}.hero{padding:21px}.result{padding:18px}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">TEaG3 <b>AMEER</b></div><div class="tag">بوابة معلومات التوافق · إصدار تجريبي</div></header>
+<section class="hero"><div class="kicker">PLAYSTATION COMPATIBILITY</div><h1>تحقق من حالة إصدار جهازك</h1><p>اختر المنصة ونطاق إصدار النظام لعرض الأدلة العامة وحالة التحقق. هذه البوابة معلوماتية فقط؛ لا تنفذ استغلالاً ولا تحمل ملفات تنفيذية.</p></section>
+<section class="controls">
+<div class="field"><label for="console">المنصة</label><select id="console"><option value="PS5">PlayStation 5</option><option value="PS4">PlayStation 4</option></select></div>
+<div class="field"><label for="firmware">إصدار النظام / نطاقه</label><select id="firmware"></select></div>
+</section>
+<section id="result" class="result" aria-live="polite"><p>جارٍ تحميل سجل التوافق…</p></section>
+<div class="foot">TEaG3 / AMEER · المعلومات مرتبطة بالأدلة المنشورة بتاريخ 22 ديسمبر 2026. لا يوجد حالياً تفعيل أو تنزيل معتمد من Ameer.</div>
+</div>
+<script>
+const consoleSelect=document.getElementById('console'),firmwareSelect=document.getElementById('firmware'),result=document.getElementById('result');
+let registry=null;
+const labels={'upstream-claimed':'دعم معلن من المصدر الأصلي','alpha-experimental':'تجريبي — غير مستقر','untested':'غير مختبر / لا دليل كافٍ','unsupported-by-current-evidence':'لا يوجد دعم مثبت'};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function populate(){const list=registry.consoles[consoleSelect.value]||[];firmwareSelect.innerHTML=list.map((x,i)=>'<option value="'+i+'">'+esc(x.firmware)+'</option>').join('');render();}
+function render(){const item=(registry?.consoles?.[consoleSelect.value]||[])[Number(firmwareSelect.value)];if(!item){result.innerHTML='<p>لا توجد بيانات لهذا الاختيار.</p>';return;}
+const status=item.status||'untested';const cls=status==='upstream-claimed'?'good':status==='unsupported-by-current-evidence'?'bad':'';
+const evidence=(item.evidence||[]).map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">المصدر المرجعي ↗</a>').join('');
+const details=item.featureEvidence?'<div class="meta">'+Object.entries(item.featureEvidence).map(([k,v])=>'<span class="pill">'+esc(k)+': '+esc(v)+'</span>').join('')+'</div>':'';
+result.innerHTML='<div class="topline"><div class="firmware">'+esc(consoleSelect.value)+' · '+esc(item.firmware)+'</div><span class="status '+cls+'">'+esc(labels[status]||status)+'</span></div><h2>نتيجة مراجعة الأدلة</h2><p><b>مدخل المتصفح:</b> '+esc(item.entry||'غير مثبت')+'</p><p><b>HEN:</b> '+esc(item.hen||'لا يوجد مسار مثبت')+'</p><p><b>حالة اختبار Ameer:</b> '+(item.testedByAmeer?'مختبر':'لم يختبر')+'</p><p>'+esc(item.notes||'لا توجد تفاصيل إضافية.')+'</p>'+details+(item.risk?'<div class="warning"><b>تحذير:</b> '+esc(item.risk)+'</div>':'')+'<div class="links">'+evidence+'</div><div class="warning">لا يوجد زر تفعيل أو تنزيل؛ لا تعتبر الحالة المعلنة من مشروع خارجي دليلاً على توافق Ameer.</div>';}
+fetch('./data/compatibility.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{registry=data;populate();}).catch(()=>{result.innerHTML='<p>تعذر تحميل سجل التوافق. افتح الصفحة من استضافة تدعم ملفات JSON أو تحقق من المسار portal/data/compatibility.json.</p>';});
+consoleSelect.addEventListener('change',populate);firmwareSelect.addEventListener('change',render);
+</script>
+</body></html>
