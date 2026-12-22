@@ -99,24 +99,25 @@
         "testedByAmeer": false,
         "activationAvailable": false,
         "featureEvidence": {
-          "henOnRetail": "upstream-reported",
-          "kstuffNgNoTfP3": "upstream-reported-on-retail-14.00",
-          "fakeSelfTest": "one-custom-test-package",
-          "generalFpkgCompatibility": "not-established"
+          "webkitUserland": "upstream-tested-on-retail",
+          "debugSettingsAndKernelAccess": "upstream-reported",
+          "hen": "upstream-reported",
+          "fpkg": "one-custom-test-package-reported; general-game-compatibility-not-established",
+          "testedByAmeer": "false"
         },
         "risk": "Kraken labels the release early alpha/beta and reports Safe Mode recovery cases that may require system reinstall and cause user-data loss.",
         "evidence": [
           "https://github.com/MotoSquid/PS5-Kraken-Jailbreak"
         ],
-        "notes": "Kraken upstream describes an early-alpha/beta browser-launched chain for 14.00. Its README requires a companion host on the local network; this is not a browser-only standalone page. Upstream reports narrow retail-device tests, but Ameer has not integrated or tested it. General game/FPKG compatibility is not established.",
+        "notes": "Public upstream Kraken/Inkjet material describes a browser-launched 14.00 chain with Debug Settings and AniketosHEN. This remains early alpha/beta, requires a local companion host, and has documented intermittent failures and Safe Mode recovery reports that may erase user data. The upstream reports one custom test-package launch; this does not establish general FPKG/game compatibility. Ameer has not integrated or tested this path.",
         "exact": [
           "14.00"
         ],
         "browserPath": {
           "entry": "PS5 User's Guide / WebView launcher (upstream-described)",
-          "deliveryModel": "browser-launcher-with-local-companion",
+          "deliveryModel": "browser-entry-with-local-companion-host",
           "browserOnlyStandalone": false,
-          "companionRequirement": "The upstream project describes a companion host on the local network; the browser page alone is not a standalone deployment.",
+          "companionRequirement": "Kraken/Inkjet requires a companion host on the local network; a GitHub Pages browser page alone cannot provide the full chain.",
           "testedByAmeer": false
         }
       },
@@ -141,23 +142,25 @@
         "testedByAmeer": false,
         "activationAvailable": false,
         "featureEvidence": {
-          "henChain": "upstream-claimed",
-          "kstuffNgPatchInstall": "earlier-independent-verification-reported",
-          "fakeSelfLaunch": "untested"
+          "webkitUserland": "upstream-tested-on-retail",
+          "debugSettingsAndKernelAccess": "upstream-reported",
+          "hen": "upstream-reported",
+          "fpkg": "patch-install-reports-exist; launch-compatibility-not-established",
+          "testedByAmeer": "false"
         },
         "risk": "Kraken labels the release early alpha/beta and reports Safe Mode recovery cases that may require system reinstall and cause user-data loss.",
         "evidence": [
           "https://github.com/MotoSquid/PS5-Kraken-Jailbreak"
         ],
-        "notes": "Kraken upstream lists 14.10 as early-alpha/beta and uses a locally patched HEN port. Its README requires a companion host on the local network; this is not a browser-only standalone page. Some component-level reports do not establish general launch compatibility. Ameer has not integrated or tested it.",
+        "notes": "Public upstream Kraken/Inkjet material lists 14.10 as an early-alpha/beta browser-launched path with Debug Settings and a locally patched AniketosHEN port. It requires a local companion host. Reports of component-level patch installation do not establish general FPKG/game launch compatibility. Ameer has not integrated or tested this path; reliability and recovery risks remain.",
         "exact": [
           "14.10"
         ],
         "browserPath": {
           "entry": "PS5 User's Guide / WebView launcher (upstream-described)",
-          "deliveryModel": "browser-launcher-with-local-companion",
+          "deliveryModel": "browser-entry-with-local-companion-host",
           "browserOnlyStandalone": false,
-          "companionRequirement": "The upstream project describes a companion host on the local network; the browser page alone is not a standalone deployment.",
+          "companionRequirement": "Kraken/Inkjet requires a companion host on the local network; a GitHub Pages browser page alone cannot provide the full chain.",
           "testedByAmeer": false
         }
       },
