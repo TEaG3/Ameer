@@ -1,0 +1,52 @@
+name: Portal validation and package
+
+on:
+  push:
+    branches: [release, "infra/**"]
+    paths:
+      - "portal/**"
+      - "tools/validate_compatibility.py"
+      - "tests/**"
+      - ".github/workflows/portal-ci.yml"
+  pull_request:
+    paths:
+      - "portal/**"
+      - "tools/validate_compatibility.py"
+      - "tests/**"
+      - ".github/workflows/portal-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate compatibility registry
+        run: python3 tools/validate_compatibility.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check portal entrypoint
+        run: |
+          test -s portal/index.html
+          grep -q "./data/compatibility.json" portal/index.html
+          grep -q "normalizeVersion" portal/index.html
+      - name: Package static portal
+        run: |
+          mkdir -p dist
+          python3 -m zipfile -c dist/ameer-compatibility-portal.zip portal
+          sha256sum dist/ameer-compatibility-portal.zip > dist/SHA256SUMS
+      - name: Upload portal package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ameer-compatibility-portal
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
