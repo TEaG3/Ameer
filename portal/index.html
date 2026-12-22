@@ -92,7 +92,7 @@ const labels={'upstream-claimed':'معلن من المصدر الأصلي — غ
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function normalizeVersion(v){const m=String(v||'').trim().match(/^(\d{1,2})\.(\d{1,2})$/);return m?Number(m[2])<100?Number(m[1])+'.'+String(Number(m[2])).padStart(2,'0'):null:null;}
 function num(v){const p=v.split('.');return Number(p[0])*10000+Number(p[1]);}
-function record(v){const list=registry?.consoles?.PS5||[];return list.find(x=>(x.exact||[]).includes(v))||list.find(x=>x.range&&num(v)>=num(x.range.min)&&(!x.range.max||num(v)<=num(x.range.max)))||null;}
+function record(v){const list=registry?.consoles?.PS5||[];return list.find(x=>(x.exact||[]).includes(v))||list.find(x=>x.range&&num(v)>=num(x.range.min)&&(!x.range.max||num(v)<=num(x.range.max)))||{firmware:v,status:'unknown',entry:null,hen:null,testedByAmeer:false,activationAvailable:false,notes:'هذا الإصدار يُقبل ويُفهرس تلقائياً، لكن لا توجد أدلة توافق موثوقة مسجلة له. لا يعني ظهوره أن كسر الحماية متاح.'};}
 function review(){
  const v=normalizeVersion($('firmware').value);$('features').innerHTML='';$('sources').innerHTML='';$('risk').classList.add('hidden');
  if(!v){$('state').textContent='صيغة غير صحيحة';$('state').className='status bad';$('compat').textContent='اكتب الإصدار بصيغة مثل 14.00.';current=null;return;}
