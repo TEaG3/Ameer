@@ -1,16 +1,18 @@
 {
   "schemaVersion": 3,
   "project": "TEaG3/Ameer",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-25",
   "sourceReview": {
-    "date": "2026-12-22",
+    "date": "2026-12-25",
     "upstreams": [
       "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
       "https://github.com/xS3Cx/AniketosHEN",
       "https://github.com/ntfargo/Relapse-Exploit",
       "https://www.psdevwiki.com/ps5/Vulnerabilities",
-      "https://github.com/Andrew-dll/galberik-userland"
-    ]
+      "https://github.com/Andrew-dll/galberik-userland",
+      "https://github.com/BreadJS/elnino"
+    ],
+    "notes": "Added BreadJS/elnino upstream README and GPL-3.0 license review. Firmware support values are upstream-declared only; Ameer has not integrated or tested the chain."
   },
   "policy": {
     "requireManualFirmwareConfirmation": true,
@@ -93,30 +95,25 @@
       },
       {
         "firmware": "14.00",
-        "status": "alpha-experimental",
-        "entry": "Kraken/Inkjet",
-        "hen": "Locally patched AniketosHEN port in Kraken",
+        "status": "upstream-claimed",
+        "entry": "ElNino — PS5 WebKit browser chain (upstream declaration)",
+        "hen": null,
         "testedByAmeer": false,
         "activationAvailable": false,
-        "featureEvidence": {
-          "مدخل WebKit": "اختُبر على جهاز retail وفق المصدر الأصلي",
-          "Kernel وDebug Settings": "معلن من المصدر الأصلي",
-          "HEN": "معلن من المصدر الأصلي",
-          "FPKG": "اختبار حزمة مخصصة واحدة؛ التوافق العام غير مثبت"
-        },
-        "risk": "Kraken labels the release early alpha/beta and reports Safe Mode recovery cases that may require system reinstall and cause user-data loss.",
         "evidence": [
-          "https://github.com/MotoSquid/PS5-Kraken-Jailbreak"
+          "https://github.com/BreadJS/elnino",
+          "https://breadjs.github.io/elnino/"
         ],
-        "notes": "Public upstream Kraken/Inkjet material describes a browser-launched 14.00 chain with Debug Settings and AniketosHEN. This remains early alpha/beta, requires a local companion host, and has documented intermittent failures and Safe Mode recovery reports that may erase user data. The upstream reports one custom test-package launch; this does not establish general FPKG/game compatibility. Ameer has not integrated or tested this path.",
+        "sourceLicense": "GPL-3.0",
+        "notes": "The upstream BreadJS/elnino README currently lists this firmware as supported by its browser jailbreak chain. This is an upstream claim, not an Ameer integration or independent device test. Ameer does not bundle or execute the exploit chain; no HEN or payload compatibility is asserted here.",
         "exact": [
           "14.00"
         ],
         "browserPath": {
-          "entry": "PS5 User's Guide / WebView launcher (upstream-described)",
-          "deliveryModel": "browser-entry-with-local-companion-host",
+          "entry": "PS5 User's Guide / WebKit browser (upstream-described)",
+          "deliveryModel": "upstream-hosted-static-HTTPS-browser-chain",
           "browserOnlyStandalone": false,
-          "companionRequirement": "Kraken/Inkjet requires a companion host on the local network; a GitHub Pages browser page alone cannot provide the full chain.",
+          "companionRequirement": "The upstream README describes a static HTTPS host serving elfldr.elf at the site root and DNS-based routing to the User's Guide; it does not describe a separate local companion host.",
           "testedByAmeer": false
         }
       },
@@ -135,93 +132,123 @@
       },
       {
         "firmware": "14.10",
-        "status": "alpha-experimental",
-        "entry": "Kraken/Inkjet",
-        "hen": "Locally patched AniketosHEN port in Kraken",
+        "status": "upstream-claimed",
+        "entry": "ElNino — PS5 WebKit browser chain (upstream declaration)",
+        "hen": null,
         "testedByAmeer": false,
         "activationAvailable": false,
-        "featureEvidence": {
-          "مدخل WebKit": "اختُبر على جهاز retail وفق المصدر الأصلي",
-          "Kernel وDebug Settings": "معلن من المصدر الأصلي",
-          "HEN": "معلن من المصدر الأصلي",
-          "FPKG": "تقارير تثبيت مكوّن؛ تشغيل الألعاب غير مثبت"
-        },
-        "risk": "Kraken labels the release early alpha/beta and reports Safe Mode recovery cases that may require system reinstall and cause user-data loss.",
         "evidence": [
-          "https://github.com/MotoSquid/PS5-Kraken-Jailbreak"
+          "https://github.com/BreadJS/elnino",
+          "https://breadjs.github.io/elnino/"
         ],
-        "notes": "Public upstream Kraken/Inkjet material lists 14.10 as an early-alpha/beta browser-launched path with Debug Settings and a locally patched AniketosHEN port. It requires a local companion host. Reports of component-level patch installation do not establish general FPKG/game launch compatibility. Ameer has not integrated or tested this path; reliability and recovery risks remain.",
+        "sourceLicense": "GPL-3.0",
+        "notes": "The upstream BreadJS/elnino README currently lists this firmware as supported by its browser jailbreak chain. This is an upstream claim, not an Ameer integration or independent device test. Ameer does not bundle or execute the exploit chain; no HEN or payload compatibility is asserted here.",
         "exact": [
           "14.10"
         ],
         "browserPath": {
-          "entry": "PS5 User's Guide / WebView launcher (upstream-described)",
-          "deliveryModel": "browser-entry-with-local-companion-host",
+          "entry": "PS5 User's Guide / WebKit browser (upstream-described)",
+          "deliveryModel": "upstream-hosted-static-HTTPS-browser-chain",
           "browserOnlyStandalone": false,
-          "companionRequirement": "Kraken/Inkjet requires a companion host on the local network; a GitHub Pages browser page alone cannot provide the full chain.",
+          "companionRequirement": "The upstream README describes a static HTTPS host serving elfldr.elf at the site root and DNS-based routing to the User's Guide; it does not describe a separate local companion host.",
           "testedByAmeer": false
         }
       },
       {
         "firmware": "14.20",
+        "status": "upstream-claimed",
+        "entry": "ElNino — PS5 WebKit browser chain (upstream declaration)",
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "evidence": [
+          "https://github.com/BreadJS/elnino",
+          "https://breadjs.github.io/elnino/"
+        ],
+        "sourceLicense": "GPL-3.0",
+        "notes": "The upstream BreadJS/elnino README currently lists this firmware as supported by its browser jailbreak chain. This is an upstream claim, not an Ameer integration or independent device test. Ameer does not bundle or execute the exploit chain; no HEN or payload compatibility is asserted here.",
         "exact": [
           "14.20"
         ],
-        "status": "research-only",
-        "entry": "Reported userland / Remote Lua Loader research",
-        "hen": null,
-        "testedByAmeer": false,
-        "activationAvailable": false,
-        "notes": "Public reporting describes userland payload execution, not a verified kernel exploit, HEN, or complete jailbreak chain.",
-        "evidence": [
-          "https://twistedvoxel.com/ps5-firmware-14-20-exploit-discovered-hours-after-rollout/"
-        ]
+        "browserPath": {
+          "entry": "PS5 User's Guide / WebKit browser (upstream-described)",
+          "deliveryModel": "upstream-hosted-static-HTTPS-browser-chain",
+          "browserOnlyStandalone": false,
+          "companionRequirement": "The upstream README describes a static HTTPS host serving elfldr.elf at the site root and DNS-based routing to the User's Guide; it does not describe a separate local companion host.",
+          "testedByAmeer": false
+        }
       },
       {
-        "firmware": "14.22–14.23",
-        "exact": [
-          "14.22",
-          "14.23"
-        ],
-        "status": "private-claim-unverified",
-        "entry": "Private research claims / no public reproducible release",
+        "firmware": "14.22",
+        "status": "upstream-claimed",
+        "entry": "ElNino — PS5 WebKit browser chain (upstream declaration)",
         "hen": null,
         "testedByAmeer": false,
         "activationAvailable": false,
-        "notes": "Private demonstrations and claims have been reported, but no public reproducible source or Ameer integration has been verified.",
         "evidence": [
-          "https://www.gamesradar.com/games/ps5s-latest-firmware-has-been-jailbroken-its-claimed-in-what-hackers-are-calling-the-finale-for-cracking-the-system/"
-        ]
+          "https://github.com/BreadJS/elnino",
+          "https://breadjs.github.io/elnino/"
+        ],
+        "sourceLicense": "GPL-3.0",
+        "notes": "The upstream BreadJS/elnino README currently lists this firmware as supported by its browser jailbreak chain. This is an upstream claim, not an Ameer integration or independent device test. Ameer does not bundle or execute the exploit chain; no HEN or payload compatibility is asserted here.",
+        "exact": [
+          "14.22"
+        ],
+        "browserPath": {
+          "entry": "PS5 User's Guide / WebKit browser (upstream-described)",
+          "deliveryModel": "upstream-hosted-static-HTTPS-browser-chain",
+          "browserOnlyStandalone": false,
+          "companionRequirement": "The upstream README describes a static HTTPS host serving elfldr.elf at the site root and DNS-based routing to the User's Guide; it does not describe a separate local companion host.",
+          "testedByAmeer": false
+        }
       },
       {
         "firmware": "14.40",
+        "status": "upstream-claimed",
+        "entry": "ElNino — PS5 WebKit browser chain (upstream declaration)",
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "evidence": [
+          "https://github.com/BreadJS/elnino",
+          "https://breadjs.github.io/elnino/"
+        ],
+        "sourceLicense": "GPL-3.0",
+        "notes": "The upstream BreadJS/elnino README currently lists this firmware as supported by its browser jailbreak chain. This is an upstream claim, not an Ameer integration or independent device test. Ameer does not bundle or execute the exploit chain; no HEN or payload compatibility is asserted here.",
         "exact": [
           "14.40"
         ],
-        "status": "private-claim-unverified",
-        "entry": "Private developer claim; no public reproducible package",
-        "hen": null,
-        "testedByAmeer": false,
-        "activationAvailable": false,
-        "notes": "A developer publicly claimed a successful 14.40 jailbreak, but this is not a public, independently reproducible Ameer integration.",
-        "evidence": [
-          "https://www.gamesradar.com/games/ps5s-latest-firmware-has-been-jailbroken-its-claimed-in-what-hackers-are-calling-the-finale-for-cracking-the-system/"
-        ]
+        "browserPath": {
+          "entry": "PS5 User's Guide / WebKit browser (upstream-described)",
+          "deliveryModel": "upstream-hosted-static-HTTPS-browser-chain",
+          "browserOnlyStandalone": false,
+          "companionRequirement": "The upstream README describes a static HTTPS host serving elfldr.elf at the site root and DNS-based routing to the User's Guide; it does not describe a separate local companion host.",
+          "testedByAmeer": false
+        }
       },
       {
         "firmware": "14.42",
-        "exact": [
-          "14.42"
-        ],
-        "status": "private-claim-unverified",
-        "entry": "Latest firmware; private compatibility claim not independently verified",
+        "status": "upstream-claimed",
+        "entry": "ElNino — PS5 WebKit browser chain (upstream declaration)",
         "hen": null,
         "testedByAmeer": false,
         "activationAvailable": false,
-        "notes": "Firmware 14.42 was reported released on 2026-12-15. Claims that private methods remain compatible do not establish a public reproducible jailbreak.",
         "evidence": [
-          "https://www.gamesradar.com/hardware/new-ps5-update-drops-days-after-hackers-apparently-jailbroke-the-previous-firmware-amid-dwindling-motivation-to-keep-up-with-sonys-patches/"
-        ]
+          "https://github.com/BreadJS/elnino",
+          "https://breadjs.github.io/elnino/"
+        ],
+        "sourceLicense": "GPL-3.0",
+        "notes": "The upstream BreadJS/elnino README currently lists this firmware as supported by its browser jailbreak chain. This is an upstream claim, not an Ameer integration or independent device test. Ameer does not bundle or execute the exploit chain; no HEN or payload compatibility is asserted here.",
+        "exact": [
+          "14.42"
+        ],
+        "browserPath": {
+          "entry": "PS5 User's Guide / WebKit browser (upstream-described)",
+          "deliveryModel": "upstream-hosted-static-HTTPS-browser-chain",
+          "browserOnlyStandalone": false,
+          "companionRequirement": "The upstream README describes a static HTTPS host serving elfldr.elf at the site root and DNS-based routing to the User's Guide; it does not describe a separate local companion host.",
+          "testedByAmeer": false
+        }
       },
       {
         "firmware": "Above 14.42",
@@ -235,8 +262,38 @@
         "testedByAmeer": false,
         "activationAvailable": false,
         "notes": "No evidence reviewed for firmware versions newer than 14.42."
+      },
+      {
+        "firmware": "14.23",
+        "status": "upstream-claimed",
+        "entry": "ElNino — PS5 WebKit browser chain (upstream declaration)",
+        "hen": null,
+        "testedByAmeer": false,
+        "activationAvailable": false,
+        "evidence": [
+          "https://github.com/BreadJS/elnino",
+          "https://breadjs.github.io/elnino/"
+        ],
+        "sourceLicense": "GPL-3.0",
+        "notes": "The upstream BreadJS/elnino README currently lists this firmware as supported by its browser jailbreak chain. This is an upstream claim, not an Ameer integration or independent device test. Ameer does not bundle or execute the exploit chain; no HEN or payload compatibility is asserted here.",
+        "exact": [
+          "14.23"
+        ],
+        "browserPath": {
+          "entry": "PS5 User's Guide / WebKit browser (upstream-described)",
+          "deliveryModel": "upstream-hosted-static-HTTPS-browser-chain",
+          "browserOnlyStandalone": false,
+          "companionRequirement": "The upstream README describes a static HTTPS host serving elfldr.elf at the site root and DNS-based routing to the User's Guide; it does not describe a separate local companion host.",
+          "testedByAmeer": false
+        }
       }
     ]
   },
-  "selectionMode": "manual-firmware-entry"
+  "selectionMode": "manual-firmware-entry",
+  "coveragePolicy": {
+    "platform": "PS5",
+    "versionResolution": "all syntactically valid firmware versions",
+    "evidenceRule": "unknown versions are displayed explicitly as unverified; no compatibility is inferred",
+    "note": "A complete version index is not proof of exploit, kernel, HEN, or device support."
+  }
 }

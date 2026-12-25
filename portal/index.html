@@ -4,53 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080B10">
-<title>TEaG3 Ameer | بوابة التوافق</title>
+<meta name="description" content="TEaG3 Ameer — مدير توافق ومراجعة آمن لمسارات PS5.">
+<title>TEaG3 Ameer | مدير مسارات PS5</title>
 <style>
-:root{color-scheme:dark;--bg:#080B10;--panel:#111923;--green:#76FF03;--blue:#00C8FF;--gold:#F5B942;--red:#FF626B;--text:#F4F7FA;--muted:#8996A7;--line:#ffffff18}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#143047 0,transparent 48%),linear-gradient(145deg,#080B10,#0b1119 60%,#080B10);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
-.wrap{width:min(920px,calc(100% - 28px));margin:0 auto;padding:30px 0 54px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
-.brand{font-weight:900;letter-spacing:.08em;font-size:22px}.brand b{color:var(--green)}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:99px}
-.hero{padding:28px;border:1px solid #76ff0333;border-radius:22px;background:linear-gradient(130deg,#111923ed,#0c131bd9);box-shadow:0 20px 80px #0006}
-.kicker{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.12em}.hero h1{font-size:clamp(28px,5vw,42px);margin:10px 0}.hero p{color:var(--muted);line-height:1.9;margin:0;max-width:700px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.field{background:#111923;border:1px solid var(--line);padding:15px;border-radius:15px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}
-select,input{width:100%;background:#080B10;color:var(--text);border:1px solid #ffffff24;border-radius:10px;padding:12px;font:inherit;outline-color:var(--green)}
-.result{background:#111923;border:1px solid var(--line);border-radius:20px;padding:22px;min-height:180px}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.firmware{font-size:22px;font-weight:800}.status{font-size:12px;padding:7px 11px;border-radius:99px;background:#f5b94220;color:var(--gold);border:1px solid #f5b94255}
-.status.good{color:var(--green);background:#76ff0315;border-color:#76ff0355}.status.bad{color:var(--red);background:#ff626b15;border-color:#ff626b55}
-.result h2{font-size:18px;margin:20px 0 8px}.result p{color:#c5ced8;line-height:1.85;margin:7px 0}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 9px}
-.warning{margin-top:18px;padding:14px 16px;border-right:3px solid var(--gold);background:#f5b9420d;border-radius:10px;color:#f2d99e;line-height:1.8;font-size:13px}
-.links{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}.links a{color:var(--blue);text-decoration:none;font-size:13px}.links a:hover{text-decoration:underline}
-.foot{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.9;text-align:center}
-@media(max-width:600px){.controls{grid-template-columns:1fr}.hero{padding:21px}.result{padding:18px}header{align-items:flex-start;flex-direction:column}}
+:root{color-scheme:dark;--bg:#080b10;--panel:#111923;--panel2:#0d141d;--green:#76ff03;--blue:#00c8ff;--gold:#f5b942;--red:#ff626b;--text:#f4f7fa;--muted:#9aa7b7;--line:#ffffff1c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#143047 0,transparent 46%),linear-gradient(145deg,#080b10,#0b1119 60%,#080b10);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(980px,calc(100% - 28px));margin:auto;padding:24px 0 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{font-weight:950;letter-spacing:.06em;font-size:22px}.brand b{color:var(--green)}.tag,.chip{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:7px 11px;border-radius:99px}
+.hero,.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(130deg,#111923ed,#0c131bd9);box-shadow:0 18px 65px #0004}
+.hero{padding:25px;margin-bottom:16px;border-color:#76ff0333}.kicker{color:var(--green);font-size:11px;font-weight:850;letter-spacing:.13em}.hero h1{font-size:clamp(27px,5vw,40px);margin:9px 0}.hero p,.muted{color:var(--muted);line-height:1.85;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1.35fr;gap:14px}.panel{padding:19px;margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 13px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+input,button{font:inherit}input[type=text]{width:100%;background:#080b10;color:var(--text);border:1px solid #ffffff2a;border-radius:11px;padding:12px;outline-color:var(--green)}
+button{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:#172330;color:var(--text)}button.primary{background:var(--green);color:#071006;border-color:var(--green);font-weight:850}button:disabled{opacity:.45;cursor:not-allowed}
+.status{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:7px 10px;font-size:11px;border:1px solid #f5b94255;color:var(--gold);background:#f5b94212}.status.good{color:var(--green);border-color:#76ff0355;background:#76ff0310}.status.bad{color:var(--red);border-color:#ff626b55;background:#ff626b10}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.version{font-size:24px;font-weight:900}.bodycopy{line-height:1.85;color:#c7d0da;font-size:13px}.notice{margin-top:12px;padding:12px 14px;border-right:3px solid var(--gold);background:#f5b9420d;border-radius:10px;color:#f1d99e;font-size:12px;line-height:1.8}.notice.red{border-color:var(--red);background:#ff626b0d;color:#ffc2c6}
+.evidence{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.evidence span{font-size:11px;border:1px solid var(--line);padding:6px 8px;border-radius:9px;color:#c6d0db}
+.steps{display:grid;gap:8px}.step{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:13px;background:#0a1119}.num{width:27px;height:27px;flex:0 0 27px;border-radius:50%;display:grid;place-items:center;background:#76ff0318;color:var(--green);font-weight:900;font-size:12px}.step strong{display:block;font-size:13px;margin:2px 0 4px}.step p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}
+.check{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:12px;line-height:1.7}.check:last-child{border:0}.check input{margin-top:4px;accent-color:var(--green)}
+.progress{height:7px;background:#ffffff12;border-radius:99px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.small{font-size:11px;color:var(--muted);line-height:1.7}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.links a{color:var(--blue);font-size:12px;text-decoration:none}.links a:hover{text-decoration:underline}
+.hashresult{font-size:12px;line-height:1.8;overflow-wrap:anywhere;margin-top:10px}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.8;margin-top:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:20px}header{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand">TEaG3 <b>AMEER</b></div><div class="tag">بوابة معلومات التوافق · إصدار تجريبي</div></header>
-<section class="hero"><div class="kicker">PLAYSTATION COMPATIBILITY</div><h1>تحقق من حالة إصدار جهازك</h1><p>أدخل رقم إصدار نظام PS5 لعرض حالة مدخل المتصفح والمتطلبات المساعدة وأدلة HEN. وجود مدخل متصفح لا يعني أن كسر الحماية مكتمل أو مستقل عن مكونات أخرى.</p></section>
-<section class="controls">
-<div class="field"><label for="firmware">إصدار نظام PlayStation 5</label><input id="firmware" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="مثال: 14.00" value="14.00"></div>
+<header><div class="brand">TEaG3 <b>AMEER</b></div><div class="tag">PS5 · مدير التوافق والمكونات</div></header>
+<section class="hero">
+<div class="kicker">PLAYSTATION 5 · USER'S GUIDE WEBVIEW</div>
+<h1>مدير مسارات Ameer</h1>
+<p>بوابة عربية واحدة لمراجعة توافق إصدار PS5، تنظيم المتطلبات، فحص سلامة الملفات، وتوثيق حالة كل مرحلة. اختيار إصدار النظام يدوي؛ المتصفح لا يستطيع قراءة Firmware أو منح صلاحيات نظام تلقائياً.</p>
 </section>
-<section id="result" class="result" aria-live="polite"><p>جارٍ تحميل سجل التوافق…</p></section>
-<div class="foot">TEaG3 / AMEER · PS5 فقط · المعلومات مرتبطة بالأدلة المنشورة بتاريخ 22 ديسمبر 2026. أدخل رقم الإصدار بدقة. لا يوجد حالياً تفعيل أو تنزيل معتمد من Ameer.</div>
+<div class="grid">
+<aside>
+<section class="panel">
+<h2>1 — تحديد إصدار النظام</h2>
+<div class="field"><label for="firmware">إصدار نظام PS5 (أدخله من إعدادات الجهاز)</label><input id="firmware" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="مثال: 14.00" value="14.00"></div>
+<div class="actions"><button class="primary" id="review">فحص سجل التوافق</button></div>
+<p class="small">هذا إدخال يدوي للتأكد من عدم تخمين الإصدار. لا يوجد اكتشاف تلقائي من User's Guide.</p>
+</section>
+<section class="panel">
+<div class="summary"><h2>2 — حالة الإصدار</h2><span id="state" class="status">بانتظار الفحص</span></div>
+<div id="compat" class="bodycopy">أدخل إصدار النظام ثم اضغط «فحص سجل التوافق».</div>
+<div id="features" class="evidence"></div>
+<div id="risk" class="notice hidden"></div>
+<div id="sources" class="links"></div>
+</section>
+</aside>
+<main>
+<section class="panel">
+<div class="summary"><h2>3 — مسار المراجعة المتدرج</h2><span id="counter" class="chip">0 / 4</span></div>
+<p class="muted" style="font-size:12px">المراحل أدناه لإدارة التحقق والاستعداد فقط؛ لا تنفذ استغلالاً ولا تثبت HEN أو تعدّل النظام.</p>
+<div class="progress"><i id="bar"></i></div>
+<div class="steps">
+<div class="step"><span class="num">1</span><div><strong>تأكيد إصدار الجهاز</strong><p>طابق الإصدار المدخل مع الرقم الظاهر في إعدادات النظام. لا تعتمد على التخمين أو بيانات جهاز آخر.</p></div></div>
+<div class="step"><span class="num">2</span><div><strong>مراجعة نطاق التوافق ومصدره</strong><p>تأكد من أن المصدر يذكر إصدارك تحديداً، وميّز بين WebKit وUserland وKernel وHEN. ادعاء المصدر ليس اختبار Ameer.</p></div></div>
+<div class="step"><span class="num">3</span><div><strong>مراجعة المتطلبات والمخاطر</strong><p>راجع وجود متطلبات مساعدة معلنة، وحالة النسخ الاحتياطي، ومخاطر الاستعادة وفقد البيانات قبل أي استخدام خارجي.</p></div></div>
+<div class="step"><span class="num">4</span><div><strong>التحقق من سلامة الملفات</strong><p>احسب SHA-256 لملف حصلت عليه بنفسك، وقارنه ببصمة منشورة من المصدر الرسمي. لا يقوم Ameer بتنزيل الملف أو تشغيله.</p></div></div>
+</div>
+</section>
+<section class="panel">
+<h2>4 — قائمة التحقق</h2>
+<div id="checklist">
+<label class="check"><input type="checkbox" data-check="fw"> <span>أكدت رقم Firmware من إعدادات PS5.</span></label>
+<label class="check"><input type="checkbox" data-check="source"> <span>راجعت المصدر الأصلي وتاريخ آخر تحديث ونطاق الإصدار المذكور.</span></label>
+<label class="check"><input type="checkbox" data-check="layers"> <span>فصلت بين مدخل المتصفح وصلاحيات النظام وHEN؛ ولم أعتبرها مرحلة واحدة.</span></label>
+<label class="check"><input type="checkbox" data-check="backup"> <span>راجعت مخاطر الاستعادة واحتفظت بنسخة احتياطية من البيانات المهمة.</span></label>
+</div>
+<div class="actions"><button id="reset">إعادة ضبط القائمة</button><button class="primary" id="report">إنشاء تقرير المراجعة</button></div>
+<div id="reportbox" class="notice hidden"></div>
+</section>
+<section class="panel">
+<h2>5 — فحص بصمة SHA-256 لملف محلي</h2>
+<div class="field"><label for="file">اختر الملف الذي تريد التحقق منه</label><input id="file" type="file"></div>
+<div class="field"><label for="expected">البصمة المرجعية المنشورة من المصدر (64 خانة hex)</label><input id="expected" type="text" placeholder="الصق SHA-256 المرجعي هنا"></div>
+<div class="actions"><button class="primary" id="hash">احسب وقارن البصمة</button></div>
+<div id="hashresult" class="hashresult muted" aria-live="polite">تتم المعالجة محلياً داخل المتصفح باستخدام Web Crypto عند توفره. لا يتم رفع الملف.</div>
+</section>
+</main>
+</div>
+<div class="footer">TEaG3 / AMEER · PS5 فقط · أداة مراجعة توافق وسلامة ملفات، وليست منفّذاً للاستغلال أو أداة تفعيل.</div>
 </div>
 <script>
-const firmwareSelect=document.getElementById('firmware'),result=document.getElementById('result');
-let registry=null;
-const labels={'upstream-claimed':'دعم معلن من المصدر الأصلي','alpha-experimental':'تجريبي — غير مستقر','research-only':'بحث userland فقط','private-claim-unverified':'ادعاء خاص غير متحقق علنياً','untested':'غير مختبر / لا دليل كافٍ','unsupported-by-current-evidence':'لا يوجد دعم مثبت','outside-ameer-claimed-range':'خارج نطاق Ameer المعلن','unknown':'لا توجد بيانات موثوقة'};
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function normalizeVersion(v){const m=String(v||'').trim().match(new RegExp('^(\\d{1,2})\\.(\\d{1,2})$'));if(!m)return null;const major=Number(m[1]),minor=Number(m[2]);if(minor>99)return null;return major+'.'+String(minor).padStart(2,'0');}
-function versionNum(v){const normalized=normalizeVersion(v);if(!normalized)return null;const p=normalized.split('.');return Number(p[0])*10000+Number(p[1]);}
-function findRecord(consoleName,version){const normalized=normalizeVersion(version);if(!normalized)return null;const list=registry.consoles[consoleName]||[];const n=versionNum(normalized);return list.find(x=>(x.exact||[]).includes(normalized))||list.find(x=>{if(!x.range)return false;const lo=versionNum(x.range.min),hi=x.range.max?versionNum(x.range.max):Infinity;return lo!==null&&n>=lo&&n<=hi;})||null;}
-function populate(){render();}
-function render(){const version=firmwareSelect.value.trim();const normalized=normalizeVersion(version);if(!normalized){result.innerHTML='<p>صيغة الإصدار غير صحيحة.</p><div class="warning">اكتب الإصدار بصيغة رقمين مفصولين بنقطة، مثل 14.00 أو 10.01.</div>';return;}const item=findRecord('PS5',normalized);if(!item){result.innerHTML='<p>لا توجد أدلة مسجلة لهذا الإصدار. سيظهر كغير متحقق حتى تُراجع مصادره وتُختبر سلسلة التوافق.</p><div class="warning">عدم وجود سجل لا يعني أن الجهاز غير قابل للاستغلال؛ يعني فقط أن Ameer لا يملك دليلاً موثقاً لهذا الإصدار.</div>';return;}
-const status=item.status||'untested';const cls=status==='upstream-claimed'?'good':(status==='unsupported-by-current-evidence'||status==='private-claim-unverified')?'bad':'';
-const evidence=(item.evidence||[]).map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">المصدر المرجعي ↗</a>').join('');
-const details=item.featureEvidence?'<div class="meta">'+Object.entries(item.featureEvidence).map(([k,v])=>'<span class="pill">'+esc(k)+': '+esc(v)+'</span>').join('')+'</div>':'';
-const browserPath=item.browserPath?'<div class="warning"><b>مسار المتصفح:</b> '+esc(item.browserPath.entry)+'<br><b>هل يعمل من المتصفح وحده؟</b> '+(item.browserPath.browserOnlyStandalone?'نعم':'لا')+'<br><b>متطلبات إضافية:</b> '+esc(item.browserPath.companionRequirement)+'</div>':'';
-result.innerHTML='<div class="topline"><div class="firmware">'+esc('PS5')+' · '+esc(normalized)+'</div><span class="status '+cls+'">'+esc(labels[status]||status)+'</span></div><h2>نتيجة مراجعة الأدلة</h2><p><b>مدخل المتصفح:</b> '+esc(item.entry||'غير مثبت')+'</p><p><b>HEN:</b> '+esc(item.hen||'لا يوجد مسار مثبت')+'</p><p><b>حالة اختبار Ameer:</b> '+(item.testedByAmeer?'مختبر':'لم يختبر')+'</p><p>'+esc(item.notes||'لا توجد تفاصيل إضافية.')+'</p>'+browserPath+details+(item.risk?'<div class="warning"><b>تحذير:</b> '+esc(item.risk)+'</div>':'')+'<div class="links">'+evidence+'</div><div class="warning">لا يوجد زر تفعيل أو تنزيل؛ لا تعتبر الحالة المعلنة من مشروع خارجي دليلاً على دعم Ameer.</div>';}
-fetch('./data/compatibility.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{registry=data;populate();}).catch(()=>{result.innerHTML='<p>تعذر تحميل سجل التوافق. افتح الصفحة من استضافة تدعم ملفات JSON أو تحقق من المسار portal/data/compatibility.json.</p>';});
-firmwareSelect.addEventListener('input',render);
+const $=id=>document.getElementById(id);
+let registry=null,current=null;
+const labels={'upstream-claimed':'معلن من المصدر الأصلي — غير مختبر في Ameer','alpha-experimental':'تجريبي Alpha/Beta','research-only':'بحث Userland فقط','private-claim-unverified':'ادعاء خاص غير متحقق','untested':'غير مختبر','unsupported-by-current-evidence':'لا يوجد دعم مثبت','outside-ameer-claimed-range':'خارج النطاق الموثق','unknown':'لا توجد بيانات موثوقة'};
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function normalizeVersion(v){const m=String(v||'').trim().match(/^(\d{1,2})\.(\d{1,2})$/);return m?Number(m[2])<100?Number(m[1])+'.'+String(Number(m[2])).padStart(2,'0'):null:null;}
+function num(v){const p=v.split('.');return Number(p[0])*10000+Number(p[1]);}
+function record(v){const list=registry?.consoles?.PS5||[];return list.find(x=>(x.exact||[]).includes(v))||list.find(x=>x.range&&num(v)>=num(x.range.min)&&(!x.range.max||num(v)<=num(x.range.max)))||{firmware:v,status:'unknown',entry:null,hen:null,testedByAmeer:false,activationAvailable:false,notes:'هذا الإصدار يُقبل ويُفهرس تلقائياً، لكن لا توجد أدلة توافق موثوقة مسجلة له. لا يعني ظهوره أن كسر الحماية متاح.'};}
+function review(){
+ const v=normalizeVersion($('firmware').value);$('features').innerHTML='';$('sources').innerHTML='';$('risk').classList.add('hidden');
+ if(!v){$('state').textContent='صيغة غير صحيحة';$('state').className='status bad';$('compat').textContent='اكتب الإصدار بصيغة مثل 14.00.';current=null;return;}
+ current=record(v);
+ if(!current){$('state').textContent='لا يوجد سجل';$('state').className='status bad';$('compat').innerHTML='لا توجد أدلة مسجلة للإصدار <b>'+esc(v)+'</b>. لا يمكن استنتاج الدعم من غياب السجل.';return;}
+ const st=current.status||'untested';$('state').textContent=labels[st]||st;$('state').className='status '+(st==='upstream-claimed'?'good':(['unsupported-by-current-evidence','private-claim-unverified'].includes(st)?'bad':''));
+ $('compat').innerHTML='<div class="summary"><b class="version">PS5 · '+esc(v)+'</b><span class="chip">'+(current.testedByAmeer?'اختبار Ameer مسجل':'لم يختبره Ameer')+'</span></div><p>'+esc(current.notes||'لا توجد ملاحظات إضافية.')+'</p><p><b>مدخل المتصفح:</b> '+esc(current.entry||'غير مثبت')+'</p><p><b>HEN:</b> '+esc(current.hen||'لا يوجد مسار مثبت')+'</p>';
+ if(current.browserPath)$('compat').innerHTML+='<div class="notice"><b>نموذج التسليم:</b> '+esc(current.browserPath.deliveryModel||'غير محدد')+'<br><b>هل يعمل من المتصفح وحده؟</b> '+(current.browserPath.browserOnlyStandalone?'نعم':'لا')+'<br><b>المتطلب المساعد:</b> '+esc(current.browserPath.companionRequirement||'غير موضح')+'</div>';
+ if(current.featureEvidence)Object.entries(current.featureEvidence).forEach(([k,val])=>{const s=document.createElement('span');s.textContent=k+' — '+val;$('features').appendChild(s);});
+ if(current.risk){$('risk').textContent='تحذير المصدر: '+current.risk;$('risk').classList.remove('hidden');}
+ (current.evidence||[]).forEach(u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.textContent='فتح المصدر الأصلي ↗';$('sources').appendChild(a);});
+ $('checklist').querySelectorAll('input').forEach(x=>x.checked=false);$('reportbox').classList.add('hidden');updateProgress();
+}
+function updateProgress(){const checks=[...document.querySelectorAll('[data-check]')];const n=checks.filter(x=>x.checked).length;$('counter').textContent=n+' / '+checks.length;$('bar').style.width=(n/checks.length*100)+'%';}
+$('review').addEventListener('click',review);$('firmware').addEventListener('keydown',e=>{if(e.key==='Enter')review();});
+document.querySelectorAll('[data-check]').forEach(x=>x.addEventListener('change',updateProgress));
+$('reset').addEventListener('click',()=>{document.querySelectorAll('[data-check]').forEach(x=>x.checked=false);updateProgress();$('reportbox').classList.add('hidden');});
+$('report').addEventListener('click',()=>{const checks=[...document.querySelectorAll('[data-check]')];const done=checks.filter(x=>x.checked).length;const version=normalizeVersion($('firmware').value)||'غير محدد';$('reportbox').textContent='تقرير مراجعة Ameer — PS5 '+version+' — '+done+'/4 بنود مؤكدة. حالة السجل: '+(current?(labels[current.status]||current.status):'غير متاح')+'. هذا التقرير لا يثبت نجاح استغلال أو تفعيل HEN.';$('reportbox').classList.remove('hidden');});
+$('hash').addEventListener('click',async()=>{
+ const f=$('file').files[0],expected=$('expected').value.trim().toLowerCase(),out=$('hashresult');
+ if(!f){out.textContent='اختر ملفاً أولاً.';return;}
+ if(!/^[a-f0-9]{64}$/.test(expected)){out.textContent='أدخل بصمة SHA-256 مرجعية صحيحة من 64 خانة.';return;}
+ if(!globalThis.crypto?.subtle){out.textContent='واجهة Web Crypto غير متاحة في هذا السياق؛ افتح Ameer عبر HTTPS ومتصفح يدعمها.';return;}
+ out.textContent='جارٍ حساب البصمة محلياً…';
+ try{const digest=await globalThis.crypto.subtle.digest('SHA-256',await f.arrayBuffer());const actual=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');const ok=actual===expected;out.innerHTML='<b class="'+(ok?'':'bad')+'">'+(ok?'تطابق البصمة':'البصمة غير متطابقة')+'</b><br>الملف: '+esc(f.name)+'<br>SHA-256: <code>'+actual+'</code><br>لم يتم رفع الملف أو تشغيله.';}catch(e){out.textContent='تعذر حساب البصمة: '+e.message;}
+});
+fetch('./data/compatibility.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(d=>{registry=d;review();}).catch(()=>{$('state').textContent='تعذر تحميل السجل';$('state').className='status bad';$('compat').textContent='تعذر تحميل بيانات التوافق. تحقق من نشر portal/data/compatibility.json.';});
 </script>
 </body></html>
